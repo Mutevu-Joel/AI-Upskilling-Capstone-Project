@@ -32,31 +32,13 @@ def response_schema(hits: list[SearchHit]) -> dict[str, Any]:
 
 def response_parser(hits: list[SearchHit]) -> Any:
     """Keep the fast JSON parser; handle its maxItems=0 gap only for no-evidence ablations."""
-    from lmformatenforcer import JsonSchemaParser, SequenceParser, StringParser, UnionParser
+    from lmformatenforcer import JsonSchemaParser, SequenceParser, StringParser
 
     if hits:
         return JsonSchemaParser(response_schema(hits))
 
-    class CachedSequenceParser(SequenceParser):  # type: ignore[misc]  # Optional library has no type stubs.
-        """Preserve the native free-text shortcut while a required child cannot end."""
-
-        def add_character(self, new_character: str) -> Any:
-            return wrap(super().add_character(new_character))
-
-        def shortcut_key(self) -> Any:
-            if self.parsers and not self.parsers[0].can_end():
-                return self.parsers[0].shortcut_key()
-            return super().shortcut_key()
-
-    def wrap(parser: Any) -> Any:
-        if isinstance(parser, SequenceParser):
-            return CachedSequenceParser(parser.parsers)
-        if isinstance(parser, UnionParser):
-            return UnionParser([wrap(child) for child in parser.parsers])
-        return parser
-
     properties = response_schema(hits)["properties"]
-    return CachedSequenceParser(
+    return SequenceParser(
         [
             StringParser('{"disposition":'),
             JsonSchemaParser(properties["disposition"]),
@@ -101,6 +83,9 @@ class GemmaGenerator:
         self.tokenizer: Any = None
         self.resolved_revision: str | None = None
         self._tokenizer_data: Any = None
+
+    def _parser_for(self, hits: list[SearchHit]) -> Any:
+        return response_parser(hits)
 
     def _load(self) -> None:
         if self.model is not None:
@@ -206,7 +191,7 @@ class GemmaGenerator:
         if self._tokenizer_data is None:
             self._tokenizer_data = build_token_enforcer_tokenizer_data(self.tokenizer)
         prefix = build_transformers_prefix_allowed_tokens_fn(
-            self._tokenizer_data, response_parser(hits)
+            self._tokenizer_data, self._parser_for(hits)
         )
         with torch.inference_mode():
             output = self.model.generate(

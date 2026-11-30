@@ -15,9 +15,25 @@ from pydantic import ValidationError
 
 from msituguide.config import Settings
 from msituguide.evaluation import load_cases
+from msituguide.generation import GemmaGenerator
 from msituguide.models import DraftAnswer, Question
 from msituguide.service import create_guide
 from msituguide.storage import write_json
+
+
+class DiagnosticGenerator(GemmaGenerator):
+    """Identical syntax-only constraints in both evidence ablation arms.
+
+    Unlike normal inference, IDs are not constrained to supplied passages here.
+    The independent application validator still rejects invented/duplicate IDs.
+    """
+
+    def _parser_for(self, hits):
+        from lmformatenforcer import JsonSchemaParser
+
+        schema = DraftAnswer.model_json_schema()
+        schema["properties"]["answer"]["maxLength"] = 750
+        return JsonSchemaParser(schema)
 
 
 def checks(raw, ids, language):
@@ -85,7 +101,7 @@ def main():
             allow_research_adapter=arm == "lora",
         )
         guide = create_guide(settings)
-        generator = guide.generator
+        generator = DiagnosticGenerator(guide.generator.settings)
         generator._load()
         generator._tokenizer_data = token_index
 
@@ -207,6 +223,7 @@ def main():
         "summary": summary,
         "records": len(results),
         "human_reviewed": 0,
+        "decoding": "Matched syntax-only JSON constraints for all raw model arms; IDs are measured, not forced. Application policy and ID validation remain active in the full pipeline. This diagnostic differs from normal ID-constrained production inference.",
         "timing_note": "Model loading excluded; first call builds a tokenizer index. The same pinned index is reused. Pipeline timing includes routing and validation; policy-only responses are not model inference.",
     }
     write_json(args.output / "summary.json", report)
