@@ -15,6 +15,7 @@ htmlcov/
 build/
 dist/
 web/dist/
+node_modules/
 .netlify/
 reports/
 adapters/

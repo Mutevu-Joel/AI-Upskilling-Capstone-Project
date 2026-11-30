@@ -1,46 +1,252 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore dated Kenyan forestry source documents with transparent citations. A responsible English–Kiswahili capstone prototype.">
-  <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>MsituGuide · Forest evidence</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to workspace</a>
-<aside class="sidebar">
-  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M</span><span>MsituGuide<small>FOREST EVIDENCE</small></span></a>
-  <p class="nav-label">WORKSPACE</p>
-  <nav aria-label="Workspace">
-    <button class="nav-button active" data-view="ask" aria-current="page"><span aria-hidden="true">⌕</span> Ask a question</button>
-    <button class="nav-button" data-view="sources"><span aria-hidden="true">▤</span> Source register</button>
-    <button class="nav-button" data-view="research"><span aria-hidden="true">◇</span> The research</button>
-  </nav>
-  <div class="sidebar-note"><span class="leaf" aria-hidden="true">❧</span><strong>Evidence before advice.</strong><p>Built for clearer conversations about Kenya’s forests.</p></div>
-  <div class="sidebar-footer">CONSERVATION TECH<br>AI Research Foundations capstone</div>
-</aside>
-<div class="shell">
-  <header class="topbar"><span>Kenya / Community forestry</span><span class="badge">Research prototype</span></header>
-  <main id="main">
-    <section id="view-ask" class="view">
-      <div class="intro"><div><p class="eyebrow">KNOW THE SOURCE. KNOW THE LIMITS.</p><h1>Forest questions.<br><em>Evidence you can inspect.</em></h1><p class="lead">Find relevant passages on forest activities, community associations and user rights. Every result links back to its source.</p></div><div class="collection-card"><span>THE SOURCE COLLECTION</span><strong id="passage-count">—</strong><p>passages from <b id="source-count">—</b> published document snapshots</p><small>English sources · English &amp; Kiswahili search</small></div></div>
-      <div class="notice" role="note"><strong>Not a permit. Not legal advice.</strong><p id="disclaimer">These dated sources await expert review. Confirm current requirements with the responsible forest authority.</p></div>
-      <section class="question-card" aria-labelledby="ask-title"><div class="card-heading"><div><p class="eyebrow">YOUR STARTING POINT</p><h2 id="ask-title">What would you like to understand?</h2></div><label class="language-label">Language / Lugha<select id="language"><option value="en">English</option><option value="sw">Kiswahili</option></select></label></div>
-        <form id="question-form"><label class="sr-only" for="question">Your forestry question / Swali lako</label><textarea id="question" name="question" minlength="3" maxlength="1500" rows="3" required placeholder="For example, what does the 2016 forest Act say about community forest associations?"></textarea><div class="form-bottom"><span id="privacy-hint">Search runs in your browser. No question history is stored.</span><button id="search-button" class="primary" disabled>Loading evidence…</button></div></form>
-        <div class="suggestions"><span>Try a topic</span><button data-example="honey">Honey &amp; beekeeping</button><button data-example="cfa">CFA participation</button><button data-example="medicinal">Medicinal plants</button><button data-example="local">Local permission</button></div>
-      </section>
-      <p id="error" class="error" role="alert" hidden></p>
-      <section id="results" class="results" aria-live="polite" aria-busy="false" hidden><div class="results-heading"><div><p class="eyebrow">EVIDENCE WORKSPACE</p><h2 id="result-title"></h2></div><button id="clear-results" class="quiet">Clear results</button></div><p id="answer-text"></p><div id="citations"></div><p id="result-meta" class="muted"></p></section>
-      <div class="how-it-works"><div><b>01</b><h3>Ask in your language</h3><p>Search in English or Kiswahili with a transparent bilingual glossary.</p></div><div><b>02</b><h3>Read the evidence</h3><p>Inspect original wording, PDF pages, source versions and review status.</p></div><div><b>03</b><h3>Confirm what applies</h3><p>Local fees, closures and permissions need confirmation from the forest office.</p></div></div>
-    </section>
-    <section id="view-sources" class="view" hidden><p class="eyebrow">TRACEABLE BY DESIGN</p><h1>The source register.</h1><p class="lead">Three published national document snapshots—not a complete or verified statement of current law. Read the edition notes before relying on a passage.</p><div id="source-register"></div></section>
-    <section id="view-research" class="view" hidden><p class="eyebrow">THE CAPSTONE</p><h1>A small model.<br><em>A locally relevant problem.</em></h1><p class="lead">An evidence-first prototype supporting community understanding of Kenyan forestry documents, with an honest path from data to model to evaluation.</p><div class="research-grid"><article><h2>What runs here</h2><p>This deployed app searches the actual source passages using BM25 and an explicit English–Kiswahili glossary. Questions stay in your browser. It does not call a GPU model or pretend to generate answers.</p></article><article><h2>The Gemma experiment</h2><p>Real Gemma 3 1B integration and a separate LoRA research workflow run in Colab. Synthetic targets teach structured output, verbatim excerpts and bilingual framing—not unverified legal interpretations.</p><a href="https://github.com/Mutevu-Joel/AI-Upskilling-Capstone-Project" target="_blank" rel="noopener noreferrer">Inspect the code &amp; experiment record</a></article><article><h2>Responsible innovation</h2><p>No permit decisions, personal-data collection, certified translations or claims of expert approval. The national snapshots cannot establish current local conditions. Small models can still hallucinate despite valid citations.</p></article><article><h2>Evaluation, not promises</h2><p>Retrieval, output validity, appropriate routing and model quality are different measurements. Synthetic development checks are not independent legal or bilingual evaluation. Weak results are reported, not hidden.</p></article></div><div id="experiment-status" class="notice"><strong>Research only</strong><p>Consult the repository verification record for completed experiments and limitations.</p></div></section>
-    <footer><span>MsituGuide · Conservation Tech</span><span>Source evidence, not authority.</span><a href="https://github.com/Mutevu-Joel/AI-Upskilling-Capstone-Project" target="_blank" rel="noopener noreferrer">Source code</a></footer>
-  </main>
-</div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore dated Kenyan forestry source documents with transparent citations. A responsible English–Kiswahili capstone prototype."
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>MsituGuide · Forest evidence</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <aside class="sidebar">
+      <a class="brand" href="./"
+        ><span class="brand-mark" aria-hidden="true">M</span
+        ><span>MsituGuide<small>FOREST EVIDENCE</small></span></a
+      >
+      <p class="nav-label">WORKSPACE</p>
+      <nav aria-label="Workspace">
+        <button class="nav-button active" data-view="ask" aria-current="page">
+          <span aria-hidden="true">⌕</span> Ask a question
+        </button>
+        <button class="nav-button" data-view="sources">
+          <span aria-hidden="true">▤</span> Source register
+        </button>
+        <button class="nav-button" data-view="research">
+          <span aria-hidden="true">◇</span> The research
+        </button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="leaf" aria-hidden="true">❧</span
+        ><strong>Evidence before advice.</strong>
+        <p>Built for clearer conversations about Kenya’s forests.</p>
+      </div>
+      <div class="sidebar-footer">
+        CONSERVATION TECH<br />AI Research Foundations capstone
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <span>Kenya / Community forestry</span
+        ><span class="badge">Research prototype</span>
+      </header>
+      <main id="main">
+        <section id="view-ask" class="view">
+          <div class="intro">
+            <div>
+              <p class="eyebrow">KNOW THE SOURCE. KNOW THE LIMITS.</p>
+              <h1>Forest questions.<br /><em>Evidence you can inspect.</em></h1>
+              <p class="lead">
+                Find relevant passages on forest activities, community
+                associations and user rights. Every result links back to its
+                source.
+              </p>
+            </div>
+            <div class="collection-card">
+              <span>THE SOURCE COLLECTION</span
+              ><strong id="passage-count">—</strong>
+              <p>
+                passages from <b id="source-count">—</b> published document
+                snapshots
+              </p>
+              <small>English sources · English &amp; Kiswahili search</small>
+            </div>
+          </div>
+          <div class="notice" role="note">
+            <strong>Not a permit. Not legal advice.</strong>
+            <p id="disclaimer">
+              These dated sources await expert review. Confirm current
+              requirements with the responsible forest authority.
+            </p>
+          </div>
+          <section class="question-card" aria-labelledby="ask-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">YOUR STARTING POINT</p>
+                <h2 id="ask-title">What would you like to understand?</h2>
+              </div>
+              <label class="language-label"
+                >Language / Lugha<select id="language">
+                  <option value="en">English</option>
+                  <option value="sw">Kiswahili</option>
+                </select></label
+              >
+            </div>
+            <form id="question-form">
+              <label class="sr-only" for="question"
+                >Your forestry question / Swali lako</label
+              ><textarea
+                id="question"
+                name="question"
+                minlength="3"
+                maxlength="1500"
+                rows="3"
+                required
+                placeholder="For example, what does the 2016 forest Act say about community forest associations?"
+              ></textarea>
+              <div class="form-bottom">
+                <span id="privacy-hint"
+                  >Search runs in your browser. No question history is
+                  stored.</span
+                ><button id="search-button" class="primary" disabled>
+                  Loading evidence…
+                </button>
+              </div>
+            </form>
+            <div class="suggestions">
+              <span>Try a topic</span
+              ><button data-example="honey">Honey &amp; beekeeping</button
+              ><button data-example="cfa">CFA participation</button
+              ><button data-example="medicinal">Medicinal plants</button
+              ><button data-example="local">Local permission</button>
+            </div>
+          </section>
+          <p id="error" class="error" role="alert" hidden></p>
+          <section
+            id="results"
+            class="results"
+            aria-live="polite"
+            aria-busy="false"
+            hidden
+          >
+            <div class="results-heading">
+              <div>
+                <p class="eyebrow">EVIDENCE WORKSPACE</p>
+                <h2 id="result-title"></h2>
+              </div>
+              <button id="clear-results" class="quiet">Clear results</button>
+            </div>
+            <p id="answer-text"></p>
+            <div id="citations"></div>
+            <p id="result-meta" class="muted"></p>
+          </section>
+          <div class="how-it-works">
+            <div>
+              <b>01</b>
+              <h3>Ask in your language</h3>
+              <p>
+                Search in English or Kiswahili with a transparent bilingual
+                glossary.
+              </p>
+            </div>
+            <div>
+              <b>02</b>
+              <h3>Read the evidence</h3>
+              <p>
+                Inspect original wording, PDF pages, source versions and review
+                status.
+              </p>
+            </div>
+            <div>
+              <b>03</b>
+              <h3>Confirm what applies</h3>
+              <p>
+                Local fees, closures and permissions need confirmation from the
+                forest office.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="view-sources" class="view" hidden>
+          <p class="eyebrow">TRACEABLE BY DESIGN</p>
+          <h1>The source register.</h1>
+          <p class="lead">
+            Three published national document snapshots—not a complete or
+            verified statement of current law. Read the edition notes before
+            relying on a passage.
+          </p>
+          <div id="source-register"></div>
+        </section>
+        <section id="view-research" class="view" hidden>
+          <p class="eyebrow">THE CAPSTONE</p>
+          <h1>A small model.<br /><em>A locally relevant problem.</em></h1>
+          <p class="lead">
+            An evidence-first prototype supporting community understanding of
+            Kenyan forestry documents, with an honest path from data to model to
+            evaluation.
+          </p>
+          <div class="research-grid">
+            <article>
+              <h2>What runs here</h2>
+              <p>
+                This deployed app searches the actual source passages using BM25
+                and an explicit English–Kiswahili glossary. Questions stay in
+                your browser. It does not call a GPU model or pretend to
+                generate answers.
+              </p>
+            </article>
+            <article>
+              <h2>The Gemma experiment</h2>
+              <p>
+                Real Gemma 3 1B integration and a separate LoRA research
+                workflow run in Colab. Synthetic targets teach structured
+                output, verbatim excerpts and bilingual framing—not unverified
+                legal interpretations.
+              </p>
+              <a
+                href="https://github.com/Mutevu-Joel/AI-Upskilling-Capstone-Project"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Inspect the code &amp; experiment record</a
+              >
+            </article>
+            <article>
+              <h2>Responsible innovation</h2>
+              <p>
+                No permit decisions, personal-data collection, certified
+                translations or claims of expert approval. The national
+                snapshots cannot establish current local conditions. Small
+                models can still hallucinate despite valid citations.
+              </p>
+            </article>
+            <article>
+              <h2>Evaluation, not promises</h2>
+              <p>
+                Retrieval, output validity, appropriate routing and model
+                quality are different measurements. Synthetic development checks
+                are not independent legal or bilingual evaluation. Weak results
+                are reported, not hidden.
+              </p>
+            </article>
+          </div>
+          <div id="experiment-status" class="notice">
+            <strong>Research only</strong>
+            <p>
+              Consult the repository verification record for completed
+              experiments and limitations.
+            </p>
+          </div>
+        </section>
+        <footer>
+          <span>MsituGuide · Conservation Tech</span
+          ><span>Source evidence, not authority.</span
+          ><a
+            href="https://github.com/Mutevu-Joel/AI-Upskilling-Capstone-Project"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Source code</a
+          >
+        </footer>
+      </main>
+    </div>
+  </body>
 </html>
