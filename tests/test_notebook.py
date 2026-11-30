@@ -74,5 +74,6 @@ def test_notebook_smoke_directly_calls_generator_for_each_language(monkeypatch):
     code = "".join(notebook_cells()["gemma-smoke"]["source"])
     exec(compile(code, "colab-smoke-fixture", "exec"), {"Path": Path})
     assert calls == ["en", "sw"]
-    assert saved[0]["kind"] == "unreviewed_real_inference_smoke_check"
-    assert len(saved[0]["records"]) == 2
+    assert len(saved) == 3  # two checkpoints and the final manifest
+    assert saved[-1]["kind"] == "unreviewed_real_inference_smoke_check"
+    assert len(saved[-1]["records"]) == 2
