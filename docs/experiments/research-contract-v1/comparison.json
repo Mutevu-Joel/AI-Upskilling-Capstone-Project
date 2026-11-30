@@ -1,0 +1,110 @@
+{
+  "kind": "unreviewed_development_base_vs_adapter_comparison",
+  "warning": "Development candidates seen during implementation, not an independent expert holdout. Mechanical checks are not factual accuracy or bilingual meaning. Do not serve raw outputs as advice.",
+  "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+  "training_code_revision": "c8f45ac5ffa70fccfeed4bdeb5e475b67ff31d6b",
+  "code_revision": "ba7c4b1ee1218073636d9fbd141e7ad05e5212ef",
+  "scenarios": [
+    "s002",
+    "s006",
+    "s035",
+    "s041"
+  ],
+  "case_ids": [
+    "s002-en",
+    "s002-sw",
+    "s006-en",
+    "s006-sw",
+    "s035-en",
+    "s035-sw",
+    "s041-en",
+    "s041-sw"
+  ],
+  "corpus_fingerprint": "1b81f970dcb9f2e003dc6e4aa15409253b20169ac7b86e7b465f638887246d34",
+  "summary": [
+    {
+      "model": "base",
+      "system": "no-retrieval",
+      "language": "en",
+      "calls": 2,
+      "schema_valid": 2,
+      "ids_available": 0,
+      "ids_unique": 2,
+      "requested_language_heuristic": 2
+    },
+    {
+      "model": "base",
+      "system": "rag-with-policy",
+      "language": "en",
+      "calls": 2,
+      "schema_valid": 2,
+      "ids_available": 2,
+      "ids_unique": 2,
+      "requested_language_heuristic": 2
+    },
+    {
+      "model": "base",
+      "system": "no-retrieval",
+      "language": "sw",
+      "calls": 2,
+      "schema_valid": 2,
+      "ids_available": 0,
+      "ids_unique": 2,
+      "requested_language_heuristic": 1
+    },
+    {
+      "model": "base",
+      "system": "rag-with-policy",
+      "language": "sw",
+      "calls": 2,
+      "schema_valid": 1,
+      "ids_available": 1,
+      "ids_unique": 1,
+      "requested_language_heuristic": 0
+    },
+    {
+      "model": "lora",
+      "system": "no-retrieval",
+      "language": "en",
+      "calls": 2,
+      "schema_valid": 2,
+      "ids_available": 0,
+      "ids_unique": 2,
+      "requested_language_heuristic": 2
+    },
+    {
+      "model": "lora",
+      "system": "rag-with-policy",
+      "language": "en",
+      "calls": 2,
+      "schema_valid": 2,
+      "ids_available": 2,
+      "ids_unique": 2,
+      "requested_language_heuristic": 2
+    },
+    {
+      "model": "lora",
+      "system": "no-retrieval",
+      "language": "sw",
+      "calls": 2,
+      "schema_valid": 2,
+      "ids_available": 0,
+      "ids_unique": 2,
+      "requested_language_heuristic": 2
+    },
+    {
+      "model": "lora",
+      "system": "rag-with-policy",
+      "language": "sw",
+      "calls": 2,
+      "schema_valid": 1,
+      "ids_available": 1,
+      "ids_unique": 1,
+      "requested_language_heuristic": 0
+    }
+  ],
+  "records": 24,
+  "human_reviewed": 0,
+  "decoding": "Matched syntax-only JSON constraints for all raw model arms; IDs are measured, not forced. Application policy and ID validation remain active in the full pipeline. This diagnostic differs from normal ID-constrained production inference.",
+  "timing_note": "Model loading excluded; first call builds a tokenizer index. The same pinned index is reused. Pipeline timing includes routing and validation; policy-only responses are not model inference."
+}

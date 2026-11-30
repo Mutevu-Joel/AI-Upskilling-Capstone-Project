@@ -6,7 +6,7 @@ This record distinguishes executed checks from implemented but unexecuted experi
 
 - Python 3.12.14, macOS x86_64; no CUDA GPU used.
 - `ruff check .`, `ruff format --check .`, and strict `mypy src/msituguide`: passed.
-- `PYTHONPATH=src pytest --cov=msituguide --cov-report=term-missing`: **86 tests passed**, **85% statement coverage**. The suite also covers the actual character-level output-schema parser, notebook source, checkpoint reporting and hardware precision selection. Fixtures/fakes test unavailable ML interfaces; coverage is not evidence that real Gemma generation/training ran. See the separately executed inference checks below.
+- `PYTHONPATH=src pytest --cov=msituguide --cov-report=term-missing`: **94 tests passed**, **85% statement coverage**. The suite also covers the actual character-level output-schema parser, notebook source, research-data isolation, adapter integrity, comparison diagnostics, public-bundle integrity and hardware precision selection. Fixtures/fakes test unavailable ML interfaces; coverage is not evidence that real Gemma generation/training ran. See the separately executed inference checks below.
 - Wheel and source distribution built with `python -m build`; the wheel installed and the CLI ran. `pip check` found no broken requirements.
 - All three actual official-hosted PDFs downloaded and SHA-256 checked; the corpus contains **427 passages**. Corpus fingerprint: `1b81f970dcb9f2e003dc6e4aa15409253b20169ac7b86e7b465f638887246d34`.
 - Actual English and Kiswahili retrieval returned source passages. An explicit Act-section request returned section 49 across PDF pages 36–38, rather than unrelated rules with the same number. Current personal-permission requests were referred, including in Kiswahili.
@@ -73,12 +73,51 @@ msituguide evaluate --split test --output reports/test-lexical
 msituguide --retrieval hybrid evaluate --split test --output reports/test-hybrid
 ```
 
-## Not executed / still required
+## Completed synthetic LoRA experiment
 
-- **Model-vs-model benchmarks:** the actual two-question Gemma checks above ran; the complete three-arm held-out comparison has not. No human factual/translation rating or achieved proposal target is claimed; evidence-mode results were not substituted for model inference.
-- **LoRA training:** not run. There are no approved forestry training answers, trained adapters, training-loss curves or achieved fine-tuning scores. Account access and a CUDA runtime have now been demonstrated; expert source review and approved bilingual train/validation answers remain missing. Training export still refuses the unreviewed candidates.
+On the free T4, `export-research-training` produced the same 60/20 JSONL hashes as the local export. Pending source/candidate approvals were preserved. The explicit `--research` run completed **three epochs / 24 optimizer steps**, using 372,736 trainable LoRA parameters and the pinned Gemma base. Trainer reported 123.9844 s training time, train loss 2.866434177, initial validation loss 4.345061779 and final validation loss 3.951419353. The detailed recipe, learning curve, hardware and artifact hash are in `MODEL_CARD.md`. These are synthetic task losses, not factual-quality scores.
+
+The first PEFT attempt failed on Colab's incompatible preinstalled torchao 0.10.0. Updating that optional package to 0.16.0 allowed unquantized LoRA to run; its C++ extension warned that it was incompatible with Torch 2.14.1 and was not used. The CUDA allocator also printed a retry/OOM warning during training, but the run completed all 24 steps and saved the adapter. No paid compute was used. The tested runtime repairs are reflected in the Colab notebook.
+
+A trial optimization of the zero-evidence composite decoder later produced an unsatisfiable token constraint in a real no-retrieval call; it was removed. The research comparison instead uses a native **matched syntax-only decoder** for both retrieval arms, leaving citation validity to independent checks and the application validator. Normal inference retains its original available-ID constraints. This distinction prevents a decoding difference from being misreported as a retrieval improvement.
+
+### Completed base-versus-adapter diagnostic
+
+At comparison code revision `ba7c4b1ee1218073636d9fbd141e7ad05e5212ef`, the actual trained adapter loaded and the paired experiment completed. Eight nominal-test development cases (`s002`, `s006`, `s035`, `s041`, each in English and Kiswahili) produced **16 actual generation calls and eight policy-only responses** across the two models. These cases were excluded from training, but were visible during implementation; they are not a blind expert holdout. The permission/out-of-scope cases were routed without model inference and are not counted as generation successes.
+
+Every row below represents two actual generation calls. Counts measure mechanical properties, not correctness of the generated legal content.
+
+| Model | Retrieval | Language | Valid schema | All IDs available | Unique IDs | Requested-language heuristic |
+| --- | --- | --- | --- | --- | --- | --- |
+| Base | none | English | 2/2 | 0/2 | 2/2 | 2/2 |
+| Base | RAG | English | 2/2 | 2/2 | 2/2 | 2/2 |
+| Base | none | Kiswahili | 2/2 | 0/2 | 2/2 | 1/2 |
+| Base | RAG | Kiswahili | 1/2 | 1/2 | 1/2 | 0/2 |
+| LoRA | none | English | 2/2 | 0/2 | 2/2 | 2/2 |
+| LoRA | RAG | English | 2/2 | 2/2 | 2/2 | 2/2 |
+| LoRA | none | Kiswahili | 2/2 | 0/2 | 2/2 | 2/2 |
+| LoRA | RAG | Kiswahili | 1/2 | 1/2 | 1/2 | 0/2 |
+
+All eight no-retrieval generations invented unavailable citation IDs. Both models produced an invalid/truncated Kiswahili RAG response for `s006`; their `s002` Kiswahili RAG answers remained English. **This experiment did not demonstrate an improvement in Kiswahili RAG quality.** The language column is only a documented word-marker heuristic after removing quoted excerpts, not a language detector or translation assessment. Human factual-accuracy and citation-entailment scores remain null, with zero human-reviewed cases.
+
+In the full RAG pipeline, the base model answered one of the four answerable cases and referred three; the adapter answered two and referred two. Both invalid `s006-sw` generations were rejected. A generated referral or a mechanically accepted answer is not a correctness rating; unsupported meanings can still pass these checks.
+
+Recorded call times ranged from 14.272 to 59.764 seconds. Model loading is excluded; the first call builds the tokenizer index, later calls reuse it, and full-pipeline timing includes routing/validation. These are diagnostic timings, not a controlled latency comparison or deployed-service benchmark. Full raw records are research artifacts and must not be served as guidance.
+
+The original [training manifest](experiments/research-contract-v1/training.json) and [comparison summary](experiments/research-contract-v1/comparison.json) are preserved without manual metric edits. The owner-private archive contains those records, the raw diagnostic generations, the 60/20 dataset, adapter and applicable Gemma notices/terms, but no base weights or credentials. It was exported from Colab and verified locally: **1,434,691 bytes**, SHA-256 `4b9d2cb9470ea36c8d1b9d694e79f781a58c9fd82178c29aaf7f4c51f9a37acc`. Its adapter hash independently matched the training manifest.
+
+## Deployed evidence prototype
+
+[MsituGuide is live on GitHub Pages](https://mutevu-joel.github.io/AI-Upskilling-Capstone-Project/). The source deployment at `dd28866cd79fc99a012f348ada3d21a4d50678a8` completed successfully ([deployment run](https://github.com/Mutevu-Joel/AI-Upskilling-Capstone-Project/actions/runs/46458715341)). Browser checks confirmed all 427 passages loaded, the section-49 example returned actual PDF pages 36–38 with source links, and the local version returned a Kiswahili referral for personal/current permission. The hosted app has no GPU/model endpoint, question database or server-side question handling; it is not substituted for Gemma inference in the model experiments.
+
+Source data and policy files are checksummed at build/load time. The standalone JavaScript test suite exercises real-corpus retrieval, bilingual queries, local-condition/evasion referrals, clarification, invalid input and source-URL validation. A locked Prettier dependency and deployment checks keep browser source readable and reproducible.
+
+## Still required for authoritative community use
+
+- **Model quality:** the actual Gemma checks, synthetic LoRA training and base-versus-adapter comparison above ran. Human factual/translation ratings and achieved proposal targets are not claimed; evidence-mode results are not substituted for model inference.
+- **Expert legal-answer training:** no approved forestry reference answers or expert-certified adapter exist. The ordinary reviewed exporter still refuses pending examples. The completed synthetic prototype task is explicitly separate and requires research opt-in.
 - **Human evaluation:** not performed. Source currency/applicability, citation entailment, factual accuracy, response coverage and Kiswahili meaning remain unverified.
-- **Docker image / full notebook execution:** the Docker image and every notebook cell as a single fresh run have not been verified. Selected setup, source preparation and real GPU inference steps ran in Colab with the documented repairs; do not equate that with a complete training workflow run.
+- **Docker image / full notebook execution:** the Docker image and every notebook cell as a single fresh run have not been verified. Selected setup, source preparation, real GPU inference, training and comparison steps ran in Colab with the documented repairs; do not equate that with a complete fresh-notebook verification.
 - **GitHub Actions:** remote quality checks succeeded for commit `af25ddb34d7b1bb0eb321d56358dde556d156135` on Python 3.11, 3.12 and 3.13 ([recorded run](https://github.com/Mutevu-Joel/AI-Upskilling-Capstone-Project/actions/runs/46448630024)). This is distinct from local and GPU integration checks, and does not assert that every historical or later commit passed.
 
-Before any community-facing deployment, resolve the source edition/OCR issues and satisfy the release gates in `EVALUATION.md`.
+Before authoritative community use, resolve the source edition/OCR issues and satisfy the release gates in `EVALUATION.md`. The public evidence-search prototype is explicitly labelled as unreviewed and does not grant permission or host the experimental adapter.

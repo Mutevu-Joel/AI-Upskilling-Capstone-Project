@@ -7,7 +7,7 @@ Reviewed against the [Google Skills learning path](https://www.skills.google/pat
 | Language data and representations | Preserve raw PDFs; retain Unicode, negation, version, page and section; page-aware overlapping chunks | `ingest.py`, `sources.py` |
 | Representation and retrieval | Inspectable BM25 baseline; optional multilingual E5 embeddings; FAISS and reciprocal rank fusion | `retrieval.py` |
 | Transformer / instruction models | Pretrained Gemma 3 IT; actual tokenizer chat template; user/assistant turns without an unsupported system role | `generation.py` |
-| Fine-tuning | Optional frozen-backbone rank-4 LoRA; query/value projections; completion-only loss; reviewed examples only | `training.py` |
+| Fine-tuning | Executed frozen-backbone rank-4 LoRA; query/value projections; completion-only loss; transparent synthetic research targets separate from expert-approved data | `training.py`, `research.py` |
 | Alignment and responsible use | Data/model cards, conservative routing, trusted citation construction, expert review and explicit limitations | `policy.py`, `service.py`, these docs |
 | Acceleration and memory | 1B first; separately evaluate 4B; optional CUDA int8/NF4; lecture memory calculator | `generation.py`, `memory.py` |
 | Capstone preparation | Define community context, source provenance, intended users, exclusions, data quality and impact | `DATA_CARD.md`, `ARCHITECTURE.md` |
@@ -25,6 +25,6 @@ Reviewed against the [Google Skills learning path](https://www.skills.google/pat
 
 The course demonstrates training with Keras. This project uses Hugging Face Transformers and PEFT for local inference and optional LoRA, with equivalent concepts rather than copied notebook code. It reuses pretrained representations instead of training a language model from scratch: the available forestry corpus is small, version-sensitive, and cannot itself establish safe response behaviour.
 
-RAG is the first experiment. Fine-tuning is deferred until verified sources, approved bilingual reference answers, baseline results and GPU access exist. Synthetic or author-generated questions must not be silently treated as expert annotations. The course's example hyperparameters do not substitute for a project-specific evaluation.
+RAG is the first experiment. A real free-T4 LoRA experiment now uses a clearly labelled synthetic excerpt/format task, preserving scenario splits and recording data/model/code hashes, losses and hardware. This fits the hackathon's prototype scope without silently treating synthetic questions or targets as expert annotations. Legal-interpretation training remains gated on actual review. The course's example hyperparameters do not substitute for project-specific evaluation.
 
 Course material retains its original attribution and licences (see its repository). This project does not redistribute course notebooks or represent Google as the author of this implementation.

@@ -12,12 +12,14 @@ These cases are development fixtures authored alongside the implementation. Do n
 
 ## 2. Actual model experiments
 
-After account-owner authentication and source review, run `benchmark` with the same model revision, token limits, decoding and prompts. Preserve the manifest and source fingerprint.
+After account-owner authentication, prototype diagnostics can run on explicitly unreviewed data; factual-quality claims require source and answer review. Run comparisons with the same model revision, token limits, decoding and prompts. Preserve the manifest and source fingerprint.
 
 - Same-model **no retrieval**: empty evidence block. The safety-oriented prompt is unchanged; abstention is an acceptable baseline outcome and must be measured, not hidden.
 - Same-model **with retrieval**: identical prompt and weights with retrieved passages. This is the retrieval ablation, separate from policy routing.
 - **RAG with policy**: the full application, including pre-routing and citation checks. Report refusals, clarification rate, invalid-generation rate and supported answer coverage; do not attribute all gains over the raw baseline solely to retrieval.
 - Optional **LoRA**: repeat on exactly the same untouched cases after review-gated training. First compare adapter vs base under the same full pipeline, then inspect failure types.
+
+The completed synthetic research experiment has a separate comparison script, `scripts/run_research_comparison.py`. Its fixed nominal test scenarios are `s002`, `s006`, `s035` and `s041`, each in both languages. They were excluded from training but visible during implementation, so are development holdouts, not independent blind tests. No-retrieval and retrieval calls use the **same syntax-only JSON decoder**; available/duplicate citation IDs are measured rather than forced. The full policy pipeline still validates IDs. This diagnostic decoding differs from normal ID-constrained inference and is recorded in the manifest. A language-marker heuristic is only a reproducible failure hint, not a translation-quality score. Human factual/entailment fields stay unmeasured.
 
 Do not use an unrelated model's answers as the base-model comparison. Compare 1B vs 4B or int8/int4 only as separately named experiments. Report latency, actual hardware, model revision, maximum input/output lengths, dtype/quantization and measured peak memory when available.
 

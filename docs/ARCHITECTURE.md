@@ -24,8 +24,9 @@ Question → conservative policy → BM25 (+ optional E5/FAISS) → evidence
 - `policy.py`: no model needed to refer obvious current-local, personal-permission, evasion or out-of-scope questions. Ambiguous activity-only prompts invite clarification. These rules are heuristics, not complete intent detection or legal reasoning.
 - `generation.py`: lazy model loading, pinned resolved revision, no remote model code, actual Gemma chat template, deterministic decoding and explicit token limits. A failure never becomes a pretend Gemma response.
 - `service.py`: never trusts a model-created URL, page number or quotation. Citations are looked up by returned passage IDs in the retrieved set. Invalid JSON, unknown/duplicate IDs, missing answer support, explicit permission grants or injected links are rejected.
-- `evaluation.py` / `training.py`: mechanical checks separated from human judgement; review-gated data export and optional reproducible adapter recipe.
+- `evaluation.py` / `training.py`: mechanical checks separated from human judgement; reviewed legal-answer export and a reproducible adapter recipe. `research.py` provides a separately labelled, opt-in synthetic excerpt/format experiment without altering approval statuses.
 - `ui.py` / `cli.py`: local interfaces over the same service. The UI uses plain text for model outputs and source text, not unsafe HTML. It caches the model/index, not questions.
+- `web_export.py` / `web/`: the deployed browser-only evidence app. Source passages and shared policy are exported with checksums; JavaScript implements the lexical baseline. Questions are not transmitted to a model/backend, persisted or interpolated into HTML. GitHub Pages serves only the declared static output, not the repository or local model/credential cache.
 
 ## Important limits
 
@@ -41,6 +42,6 @@ Evidence mode is distinct from the proposed bilingual generated assistant. Its q
 
 No application question history, analytics, account identifiers or vectorized user queries are stored by default. The source collection is public legislation, not student registration data or private community records. Benchmark files contain only the selected evaluation cases; do not substitute personal/community information without an approved governance plan.
 
-The default deployment is a loopback-bound Streamlit demo. A public deployment requires a separate decision on authentication, TLS, dependency patching, rate limits, abuse monitoring, retention, incident reporting, community consent and human escalation. Do not infer production readiness from unit tests or a healthy web server.
+The local Python UI is a loopback-bound Streamlit demo. The deployed prototype is a public, HTTPS GitHub Pages evidence viewer containing only public legislative passages and metadata. It has no model-serving endpoint, user accounts, paid API calls or server-side query storage. Host/browser infrastructure may retain access logs outside this application's control. A future generated-answer service needs authentication, TLS, patching, rate limits, retention/incident controls, stakeholder consent and human escalation. Do not infer authoritative community readiness from prototype deployment.
 
 For a serious incorrect answer: stop using the affected feature/source, retain a redacted reproducible case with the corpus/model revisions, obtain forestry/legal and bilingual review, correct the source or implementation, rerun regression and held-out evaluation, and document the change before resuming.

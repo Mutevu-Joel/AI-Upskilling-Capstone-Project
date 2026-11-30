@@ -24,7 +24,7 @@ The Gazette PDF's embedded text contains extraction/OCR artefacts (for example i
 
 ### Rights and attribution
 
-The rules PDFs credit **Kenya Law and Laws.Africa**. Their page-2 notices state that legislative content is not copyrighted and that the PDF copy is **CC BY-NC-SA 4.0**. Preserve attribution and the applicable non-commercial/share-alike conditions for copied/adapted PDF material. The Gazette PDF and hosting website have their own notices. The project does not grant a blanket licence to third-party material or redistribute any of these PDFs in Git. Evaluate reuse terms separately for any commercial/public product or redistributed extract/index.
+The rules PDFs credit **Kenya Law and Laws.Africa**. Their page-2 notices state that legislative content is not copyrighted and that the PDF copy is **CC BY-NC-SA 4.0**. Preserve attribution and the applicable non-commercial/share-alike conditions for copied/adapted PDF material. The Gazette PDF and hosting website have their own notices. No PDF is redistributed in Git. The web prototype includes the extracted legislative passages and original attribution/version/reuse metadata in `web/public/corpus.json`; it does not include covers, logos or PDF layouts. This does not grant a blanket licence to third-party material. Commercial or authoritative reuse requires a separate assessment.
 
 ## Candidate QA/evaluation data
 
@@ -33,7 +33,28 @@ The rules PDFs credit **Kenya Law and Laws.Africa**. Their page-2 notices state 
 - Split seed 42; 30 training scenarios, 10 validation, 10 test; respectively 60/20/20 prompts.
 - Paired languages share a scenario and split. No exact duplicate prompts or scenario overlap across splits is accepted by the loader.
 - Candidate section anchors are provisional retrieval hypotheses, not gold legal annotations.
-- All examples have `review_status=pending`, no reviewer and no reference answer. **They are not currently training data.**
+- All original candidates retain `review_status=pending`, no reviewer and no reference answer. They are not expert-labelled training gold data. The separately documented synthetic task below derives machine targets without changing those statuses.
 - These closely related, author-written scenarios do not establish population representativeness or fully independent semantic holdouts. They have been visible to the developer. A future blind evaluation needs new, independently collected/reviewed cases, including paraphrases and code-switching.
 
 Required before training/evaluating factual quality: a qualified forestry/legal reviewer verifies interpretation and currency; a bilingual reviewer checks naturalness and meaning; reviewers correct labels, add complete qualified reference answers, and record their identity. Where experts disagree, adjudicate or mark the case unresolved rather than manufacturing a gold answer.
+
+## Synthetic research training dataset
+
+The completed prototype experiment uses `msituguide export-research-training`, implemented in `research.py`. This is **format, excerpt-copying and bilingual-framing adaptation**, not supervised training on expert legal interpretations. Source passages are retrieved with the fixed lexical baseline. A positive target copies at most 350 characters verbatim, labels the excerpt incomplete, requests surrounding context and current confirmation, and cites one actual passage ID. The Kiswahili wrapper explicitly identifies the quotation as English, not a translation. Other targets copy the application's authored clarification/referral templates. Candidate legal anchors and answers are not promoted to approved annotations.
+
+| Partition | English | Kiswahili | Excerpt targets | Referral targets | Clarification targets |
+| --- | --- | --- | --- | --- | --- |
+| Train | 30 | 30 | 37 | 19 | 4 |
+| Validation | 10 | 10 | 6 | 6 | 8 |
+| Test candidates excluded from training | 10 | 10 | not used | not used | not used |
+
+The one-example language imbalance in excerpt targets reflects the teacher routing heuristics, not expert judgement. Shared templates, closely related scenarios and the same retrieval corpus make validation loss a narrow task measurement. A quoted excerpt may still be irrelevant, contain OCR errors, or omit decisive surrounding conditions.
+
+Reproducibility identifiers for the executed export:
+
+- Corpus: `1b81f970dcb9f2e003dc6e4aa15409253b20169ac7b86e7b465f638887246d34`.
+- Train JSONL SHA-256: `6a810d4c66c0cda9e98013e869f99ca9da0ef7619a41306a60484146d4cfe090`.
+- Validation JSONL SHA-256: `a6b1196a88eb764fb38c77be240c6da8a20e0cdbb5b622f327581f11736898d5`.
+- The manifest records `human_approved=false`, no reviewers, pending source reviews, target provenance and excluded test scenario IDs. Hash checks and scenario-isolation checks run before training. Ordinary reviewed export still rejects these data; training requires an explicit `--research` flag.
+
+No student, course-submission or community-user data was used. Original questions, source text, machine targets and model outputs have distinct provenance; none is presented as an expert endorsement.

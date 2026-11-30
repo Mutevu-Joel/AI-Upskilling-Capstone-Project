@@ -6,6 +6,12 @@ Ask about firewood, grazing, honey, medicinal plants, or community forest associ
 
 **Research prototype, not legal advice or permission.** The supplied official document snapshots await forestry/legal review. One government portal revision label conflicts with its linked PDF. Current local permissions, fees and closures cannot be established from this collection. Do not deploy this as an authoritative public service.
 
+## Use the deployed prototype
+
+**[Open MsituGuide](https://mutevu-joel.github.io/AI-Upskilling-Capstone-Project/)** — search the actual 427-passage collection in English or Kiswahili, inspect source pages/versions, and test safe referrals. Questions are processed in your browser, not sent to an application server or stored in a question database.
+
+GitHub Pages hosts **evidence retrieval, not GPU Gemma inference**. Real Gemma integration and a completed free-T4 LoRA research run are provided through Python/Colab. The run used 60 synthetic training examples, 20 validation examples and three epochs; validation loss fell from 4.3451 to 3.9514. This is not a factual-accuracy score. Start with the [capstone handoff](docs/CAPSTONE_HANDOFF.md), [data card](docs/DATA_CARD.md), [model card](docs/MODEL_CARD.md) and [executed verification](docs/VERIFICATION.md).
+
 ## Run the working evidence demo
 
 Python 3.11 or 3.12 is recommended. Run commands from this repository's root.
@@ -20,7 +26,7 @@ msituguide prepare
 streamlit run src/msituguide/ui.py --server.address 127.0.0.1
 ```
 
-`prepare` downloads three checksum-pinned PDFs from the State Department for Forestry website, verifies their bytes, excludes covers/contents, and builds page/section-aware passages. Documents and generated artifacts stay under ignored `.msituguide/`; they are not redistributed in Git. Subsequent runs use verified local copies. An unexpected source change fails closed for manual review.
+`prepare` downloads three checksum-pinned PDFs from the State Department for Forestry website, verifies their bytes, excludes covers/contents, and builds page/section-aware passages. Raw PDFs, model caches and private experiment artifacts remain ignored. The web app includes the derived legislative passages and attribution/version metadata in `web/public/`, with checksums. Subsequent preparation runs use verified local copies. An unexpected source change fails closed for inspection.
 
 Evidence mode works without a GPU, paid API, Hugging Face login, or model weights. **It retrieves quotations, not generated answers.** Kiswahili mode provides Kiswahili guidance around the original English quotations; it does not pretend those quotations have been translated.
 
@@ -81,13 +87,27 @@ msituguide --backend gemma --retrieval hybrid benchmark --split test --output re
 msituguide review-summary reports/gemma-1b/human-review.csv
 ```
 
-There are **100 author-generated candidate prompts**: 50 paired English/Kiswahili scenarios, split by scenario into 60 train / 20 validation / 20 test prompts (seed 42). All are explicitly **unreviewed**. They are not training gold data, independent legal advice, or evidence that the proposal's accuracy targets were reached.
+There are **100 author-generated candidate prompts**: 50 paired English/Kiswahili scenarios, split by scenario into 60 train / 20 validation / 20 test prompts (seed 42). All retain their **unreviewed** status. The synthetic research task below derives verbatim-excerpt and application-template targets; it does not turn them into expert legal gold data or evidence that the proposal's accuracy targets were reached.
 
 `evaluate` measures only candidate-section retrieval and deterministic routing against provisional labels. `benchmark` runs actual model outputs and creates a blank human-rating worksheet; it requires model access. Factual correctness, citation entailment, appropriate action and Kiswahili meaning require independent expert review. Blank ratings stay unmeasured. See [evaluation protocol](docs/EVALUATION.md).
 
-### Optional review-gated LoRA
+### Completed synthetic prototype experiment
 
-RAG is the initial approach; fine-tuning is **not** a replacement for current sources. The repository includes a CUDA LoRA recipe, but will not train on unreviewed examples or leak held-out scenarios:
+The explicit research path learns output format, exact incomplete excerpts and bilingual framing—not expert legal interpretation. It preserves pending review statuses and excludes test scenarios. On a fresh authenticated CUDA runtime with the prepared corpus:
+
+```bash
+python -m pip install -e '.[train]'
+msituguide export-research-training --output .msituguide/research-contract-v1
+msituguide --model-revision dcc83ea841ab6100d6b47a070329e1ba4cf78752 train .msituguide/research-contract-v1 --research --epochs 3 --output adapters/research-contract-001
+python scripts/run_research_comparison.py --adapter adapters/research-contract-001/adapter --output reports/research-comparison
+msituguide --backend gemma --allow-research-adapter --adapter-dir adapters/research-contract-001/adapter ask 'What is a community forest association?'
+```
+
+Existing experiment directories are not overwritten. The loader verifies adapter checksums, corpus and pinned base model. See the runtime compatibility repairs and actual results in [VERIFICATION.md](docs/VERIFICATION.md); lower synthetic validation loss does not certify community use.
+
+### Separate review-gated legal-answer LoRA
+
+Fine-tuning is **not** a replacement for current sources. The ordinary legal-answer exporter still requires approved sources and reference answers; it cannot silently treat the research dataset as reviewed:
 
 1. Have qualified reviewers verify source versions/applicability and create an approved registry; rebuild with `msituguide prepare --sources path/to/reviewed-sources.json`.
 2. Have forestry/legal and bilingual reviewers correct candidate labels and supply approved reference answers in a separate JSONL file. Keep test scenarios held out.
@@ -120,6 +140,7 @@ Core tests do not download models or contact government services. Network ingest
 
 Project documentation:
 
+- [Capstone handoff, judging criteria and demonstration](docs/CAPSTONE_HANDOFF.md)
 - [Architecture, trust boundaries and limitations](docs/ARCHITECTURE.md)
 - [Data sources, licensing and review requirements](docs/DATA_CARD.md)
 - [Model card and unverified capabilities](docs/MODEL_CARD.md)

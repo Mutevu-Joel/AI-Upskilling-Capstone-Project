@@ -1,7 +1,7 @@
 import hashlib
 import json
 
-from msituguide.policy import route_question
+from msituguide.policy import UNSAFE, route_question
 from msituguide.web_export import export_web_data
 
 
@@ -14,6 +14,6 @@ def test_public_web_export_contains_only_declared_evidence_and_shared_policy(cor
     for filename, checksum in manifest["sha256"].items():
         assert hashlib.sha256((tmp_path / filename).read_bytes()).hexdigest() == checksum
     policy = json.loads((tmp_path / "policy.json").read_text())
-    assert "do not" not in policy["patterns"]  # exports patterns, not a second hand-written policy
+    assert policy["patterns"]["UNSAFE"] == UNSAFE.pattern
     assert route_question("Can I collect forest firewood today?").reason == "local_confirmation"
     assert "not sent" in manifest["privacy"]
