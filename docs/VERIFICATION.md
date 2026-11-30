@@ -112,12 +112,14 @@ The original [training manifest](experiments/research-contract-v1/training.json)
 
 Source data and policy files are checksummed at build/load time. The standalone JavaScript test suite exercises real-corpus retrieval, bilingual queries, local-condition/evasion referrals, clarification, invalid input and source-URL validation. A locked Prettier dependency and deployment checks keep browser source readable and reproducible.
 
+The subsequent formatting-only deployment uploaded successfully but initially saw zero artifacts in the deployment metadata query. Re-running that same job created duplicate artifact names and was also rejected. The workflow now separates build and deployment, uses the current Pages upload action, and passes a run/attempt-specific artifact name between jobs. It does not delete artifacts or bypass the deployment checks. The original live site remained available throughout.
+
 ## Still required for authoritative community use
 
 - **Model quality:** the actual Gemma checks, synthetic LoRA training and base-versus-adapter comparison above ran. Human factual/translation ratings and achieved proposal targets are not claimed; evidence-mode results are not substituted for model inference.
 - **Expert legal-answer training:** no approved forestry reference answers or expert-certified adapter exist. The ordinary reviewed exporter still refuses pending examples. The completed synthetic prototype task is explicitly separate and requires research opt-in.
 - **Human evaluation:** not performed. Source currency/applicability, citation entailment, factual accuracy, response coverage and Kiswahili meaning remain unverified.
 - **Docker image / full notebook execution:** the Docker image and every notebook cell as a single fresh run have not been verified. Selected setup, source preparation, real GPU inference, training and comparison steps ran in Colab with the documented repairs; do not equate that with a complete fresh-notebook verification.
-- **GitHub Actions:** remote quality checks succeeded for commit `af25ddb34d7b1bb0eb321d56358dde556d156135` on Python 3.11, 3.12 and 3.13 ([recorded run](https://github.com/Mutevu-Joel/AI-Upskilling-Capstone-Project/actions/runs/46448630024)). This is distinct from local and GPU integration checks, and does not assert that every historical or later commit passed.
+- **GitHub Actions:** remote quality checks succeeded for commit `5363bbcf31038f424c0868113dee60616106f606` on Python 3.11, 3.12 and 3.13 ([recorded run](https://github.com/Mutevu-Joel/AI-Upskilling-Capstone-Project/actions/runs/46463340148)). This is distinct from local and GPU integration checks, and does not assert that every historical or later commit passed.
 
 Before authoritative community use, resolve the source edition/OCR issues and satisfy the release gates in `EVALUATION.md`. The public evidence-search prototype is explicitly labelled as unreviewed and does not grant permission or host the experimental adapter.
