@@ -1,0 +1,124 @@
+# MsituGuide
+
+An evidence-first English–Kiswahili forestry research assistant for the **Conservation Tech** capstone, aligned with Google DeepMind's AI Research Foundations course.
+
+Ask about firewood, grazing, honey, medicinal plants, or community forest association (CFA) participation. Inspect the actual source passage, PDF page, version and review status behind each response.
+
+**Research prototype, not legal advice or permission.** The supplied official document snapshots await forestry/legal review. One government portal revision label conflicts with its linked PDF. Current local permissions, fees and closures cannot be established from this collection. Do not deploy this as an authoritative public service.
+
+## Run the working evidence demo
+
+Python 3.11 or 3.12 is recommended. Run commands from this repository's root.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[ui,dev]'
+msituguide prepare
+streamlit run src/msituguide/ui.py --server.address 127.0.0.1
+```
+
+`prepare` downloads three checksum-pinned PDFs from the State Department for Forestry website, verifies their bytes, excludes covers/contents, and builds page/section-aware passages. Documents and generated artifacts stay under ignored `.msituguide/`; they are not redistributed in Git. Subsequent runs use verified local copies. An unexpected source change fails closed for manual review.
+
+Evidence mode works without a GPU, paid API, Hugging Face login, or model weights. **It retrieves quotations, not generated answers.** Kiswahili mode provides Kiswahili guidance around the original English quotations; it does not pretend those quotations have been translated.
+
+```bash
+msituguide ask 'What does the 2016 forest Act say about honey and CFA agreements?'
+msituguide ask 'Sheria ya Misitu ya 2016 inasema nini kuhusu ukusanyaji wa mitishamba?' --language sw
+msituguide ask 'Can I collect firewood in Karura today?'
+msituguide doctor
+```
+
+The last question should refer you to the responsible forest station, not grant permission. No questions or personal identifiers are persisted by the app. Avoid entering sensitive data; infrastructure/browser logs are outside the app's privacy guarantee.
+
+## Optional multilingual retrieval and Gemma
+
+```bash
+python -m pip install -e '.[ml]'
+msituguide embed
+msituguide --retrieval hybrid ask 'Makubaliano ya CFA yanahusianaje na haki za asali?' --language sw
+```
+
+Hybrid retrieval combines BM25 with `intfloat/multilingual-e5-small` embeddings and exact FAISS search using reciprocal rank fusion. The embedding model revision and corpus fingerprint are recorded. Lexical mode is an inspectable baseline with a small bilingual glossary, not a multilingual language model.
+
+The hybrid is experimental: it underperformed the lexical baseline on the provisional Kiswahili retrieval fixtures. See the honest [verification record](docs/VERIFICATION.md); no factual-accuracy target has been certified.
+
+For local generation, first accept [Gemma's terms](https://huggingface.co/google/gemma-3-1b-it) using your own account and authenticate **locally**:
+
+```bash
+hf auth login
+msituguide --backend gemma --retrieval hybrid ask 'Explain the forest agreement context for CFA honey collection.'
+```
+
+Start with Gemma 3 **1B Instruct**. `--model-id google/gemma-3-4b-it` supports a separately evaluated larger-model experiment, subject to access and memory. Pin `--model-revision COMMIT_SHA` for repeatable comparisons; a loaded model's resolved revision is recorded in benchmark manifests. No remote model code is enabled. A configured Gemma failure is reported, not silently replaced with a fake model response.
+
+On supported CUDA systems only:
+
+```bash
+python -m pip install -e '.[ml,quantization]'
+msituguide --backend gemma --quantization int4 ask 'What is a community forest association?'
+```
+
+The int4 recipe uses NF4 and a GPU-appropriate computation dtype. CPU evidence mode remains the portable default. The lecture memory calculator uses decimal GB; real activations, KV cache, optimizer precision, quantization metadata and framework overhead differ:
+
+```bash
+msituguide memory --params 8e9 --bytes-per-param 2 --activation-gb 10
+# simplified training estimate: 74.0 GB
+```
+
+## Evaluate before adapting
+
+```bash
+msituguide evaluate --split test --output reports/test-lexical
+msituguide --retrieval hybrid evaluate --split test --output reports/test-hybrid
+msituguide --backend gemma --retrieval hybrid benchmark --split test --output reports/gemma-1b
+msituguide review-summary reports/gemma-1b/human-review.csv
+```
+
+There are **100 author-generated candidate prompts**: 50 paired English/Kiswahili scenarios, split by scenario into 60 train / 20 validation / 20 test prompts (seed 42). All are explicitly **unreviewed**. They are not training gold data, independent legal advice, or evidence that the proposal's accuracy targets were reached.
+
+`evaluate` measures only candidate-section retrieval and deterministic routing against provisional labels. `benchmark` runs actual model outputs and creates a blank human-rating worksheet; it requires model access. Factual correctness, citation entailment, appropriate action and Kiswahili meaning require independent expert review. Blank ratings stay unmeasured. See [evaluation protocol](docs/EVALUATION.md).
+
+### Optional review-gated LoRA
+
+RAG is the initial approach; fine-tuning is **not** a replacement for current sources. The repository includes a CUDA LoRA recipe, but will not train on unreviewed examples or leak held-out scenarios:
+
+1. Have qualified reviewers verify source versions/applicability and create an approved registry; rebuild with `msituguide prepare --sources path/to/reviewed-sources.json`.
+2. Have forestry/legal and bilingual reviewers correct candidate labels and supply approved reference answers in a separate JSONL file. Keep test scenarios held out.
+3. Export reviewed train/validation data and run the optional experiment:
+
+```bash
+python -m pip install -e '.[train]'
+msituguide embed
+msituguide --backend gemma --retrieval hybrid benchmark --cases path/to/reviewed-cases.jsonl --split test --output reports/reviewed-base
+msituguide --retrieval hybrid export-training --cases path/to/reviewed-cases.jsonl --output .msituguide/training
+msituguide train .msituguide/training --output adapters/experiment-001 --epochs 3
+msituguide --backend gemma --retrieval hybrid --adapter-dir adapters/experiment-001/adapter benchmark --cases path/to/reviewed-cases.jsonl --split test --output reports/adapter-001
+```
+
+The recipe freezes the base model, applies rank-4 LoRA to query/value projections, masks prompt/padding loss, uses validation-based early stopping and saves adapter/experiment metadata. It rejects silent token truncation. Compare the adapter against the **same unadapted model** on the same untouched cases. [Colab starter](notebooks/colab_workflow.ipynb) and [course alignment](docs/COURSE_ALIGNMENT.md).
+
+Use the same pinned base revision and reviewed corpus for both benchmarks. The adapter loader checks the corpus fingerprint/base model and uses the recorded base revision rather than silently loading a newer `main`.
+
+## Engineering
+
+```bash
+ruff check .
+ruff format --check .
+mypy src/msituguide
+pytest --cov=msituguide --cov-report=term-missing
+python -m build
+```
+
+Core tests do not download models or contact government services. Network ingestion and model inference are separate integration steps. Configuration is explicit via CLI flags or `MSITUGUIDE_*` environment variables; `.env.example` is documentation and is not automatically loaded. Global CLI flags precede the command.
+
+Project documentation:
+
+- [Architecture, trust boundaries and limitations](docs/ARCHITECTURE.md)
+- [Data sources, licensing and review requirements](docs/DATA_CARD.md)
+- [Model card and unverified capabilities](docs/MODEL_CARD.md)
+- [Evaluation and release gates](docs/EVALUATION.md)
+- [Mapping to the Google Skills course](docs/COURSE_ALIGNMENT.md)
+- [Executed checks and remaining experiments](docs/VERIFICATION.md)
+
+This is original capstone implementation code, not a claim of affiliation with Google, Kenya Forest Service, Kenya Law, or the State Department for Forestry. Third-party documents, models and teaching materials retain their respective terms.

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "forest-act-2016",
+    "title": "Forest Conservation and Management Act, No. 34 of 2016",
+    "url": "https://forestry.go.ke/sites/default/files/2026-02/Forest%20conservation%20and%20Management%20Act%2C%202016_0.pdf",
+    "publisher": "Government Printer; hosted by State Department for Forestry",
+    "version": "2016 Gazette text; portal revision-label discrepancy unresolved",
+    "legal_status": "published_reference",
+    "review_status": "pending",
+    "checked_on": "2026-11-30",
+    "sha256": "e4f19489a28e7fc2a373d588ec1e0d81af566fcacfa784c41ab231519ce0d6ea",
+    "body_start_page": 5,
+    "notes": "Portal labels this Revised 2022, but the PDF is the original Gazette edition with commencement by notice. Do not claim this is consolidated or current law. Verify amendments and commencement with a qualified forestry/legal reviewer before community use.",
+    "reuse_notes": "Legislative source, retained locally for academic research. Do not redistribute this PDF or assume the website copyright notice grants a general reuse licence. Original Gazette attribution must be preserved."
+  },
+  {
+    "id": "participation-rules-2009",
+    "title": "The Forests (Participation in Sustainable Forest Management) Rules, LN 165 of 2009",
+    "url": "https://forestry.go.ke/sites/default/files/2026-02/The%20Forests%20(Participation%20in%20Sustainable%20Forest%20Management)%20Rules%20Rev%202022.pdf",
+    "publisher": "Kenya Law and Laws.Africa; hosted by State Department for Forestry",
+    "version": "Legislation as at 31 December 2022",
+    "legal_status": "published_reference",
+    "review_status": "pending",
+    "checked_on": "2026-11-30",
+    "sha256": "3bca11c16d9c45479e61b8f71c4bbf94bc0841aa9b1093a0b18482ee98ce98ac",
+    "body_start_page": 6,
+    "notes": "Snapshot, not a claim of current applicability. Verify subsequent amendments/repeal and the relationship to the 2016 Act. Draft 2025 participation regulations are deliberately excluded.",
+    "reuse_notes": "PDF page 2 states no copyright on legislative content; PDF copy CC BY-NC-SA 4.0, Kenya Law and Laws.Africa. Preserve attribution, non-commercial use and share-alike conditions for PDF adaptations. PDFs are not committed to this code repository."
+  },
+  {
+    "id": "harvesting-rules-2009",
+    "title": "The Forests (Harvesting) Rules, LN 185 of 2009",
+    "url": "https://forestry.go.ke/sites/default/files/2026-02/The%20Forests%20%28Harvesting%29%20Rules%20Rev%202022.pdf",
+    "publisher": "Kenya Law and Laws.Africa; hosted by State Department for Forestry",
+    "version": "Legislation as at 31 December 2022",
+    "legal_status": "published_reference",
+    "review_status": "pending",
+    "checked_on": "2026-11-30",
+    "sha256": "3b7e58ddbf10fcc26ce18483741bd41db3c88776050f426e16f7f7a57472b86f",
+    "body_start_page": 4,
+    "notes": "Snapshot, not a claim of current applicability. Verify amendments/repeal, scope and local conditions before relying on any provision, including rule 20 on firewood.",
+    "reuse_notes": "PDF page 2 states no copyright on legislative content; PDF copy CC BY-NC-SA 4.0, Kenya Law and Laws.Africa. Preserve attribution and applicable conditions. PDFs are downloaded locally, not redistributed with the code."
+  }
+]
