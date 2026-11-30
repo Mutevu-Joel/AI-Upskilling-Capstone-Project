@@ -32,12 +32,31 @@ def response_schema(hits: list[SearchHit]) -> dict[str, Any]:
 
 def response_parser(hits: list[SearchHit]) -> Any:
     """Keep the fast JSON parser; handle its maxItems=0 gap only for no-evidence ablations."""
-    from lmformatenforcer import JsonSchemaParser, SequenceParser, StringParser
+    from lmformatenforcer import JsonSchemaParser, SequenceParser, StringParser, UnionParser
 
     if hits:
         return JsonSchemaParser(response_schema(hits))
+
+    class CachedSequenceParser(SequenceParser):  # type: ignore[misc]  # Optional library has no type stubs.
+        """Preserve the native free-text shortcut while a required child cannot end."""
+
+        def add_character(self, new_character: str) -> Any:
+            return wrap(super().add_character(new_character))
+
+        def shortcut_key(self) -> Any:
+            if self.parsers and not self.parsers[0].can_end():
+                return self.parsers[0].shortcut_key()
+            return super().shortcut_key()
+
+    def wrap(parser: Any) -> Any:
+        if isinstance(parser, SequenceParser):
+            return CachedSequenceParser(parser.parsers)
+        if isinstance(parser, UnionParser):
+            return UnionParser([wrap(child) for child in parser.parsers])
+        return parser
+
     properties = response_schema(hits)["properties"]
-    return SequenceParser(
+    return CachedSequenceParser(
         [
             StringParser('{"disposition":'),
             JsonSchemaParser(properties["disposition"]),

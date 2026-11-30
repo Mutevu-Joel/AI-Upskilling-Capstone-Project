@@ -53,6 +53,15 @@ def test_no_evidence_contract_allows_only_empty_citation_list():
     assert not accepts([], {**payload, "passage_ids": ["p1"]})
 
 
+def test_no_evidence_parser_keeps_native_free_text_cache_shortcut():
+    parser = response_parser([])
+    for character in '{"disposition":"refer","answer":"Synthetic':
+        assert character in parser.get_allowed_characters()
+        parser = parser.add_character(character)
+    assert parser.shortcut_key()[0] == "json_freetext"
+    assert not parser.can_end()
+
+
 def test_each_request_has_fresh_schema(hits):
     response_schema(hits)["properties"]["answer"]["maxLength"] = 1
     assert response_schema(hits)["properties"]["answer"]["maxLength"] == 750
