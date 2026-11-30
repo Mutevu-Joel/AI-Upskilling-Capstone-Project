@@ -11,6 +11,7 @@ from msituguide.config import Settings
 from msituguide.generation import GemmaGenerator, build_prompt
 from msituguide.models import DraftAnswer, EvaluationCase, Question
 from msituguide.policy import AUTHORIZATION, route_question
+from msituguide.runtime import supports_native_bf16
 from msituguide.service import Guide
 from msituguide.storage import atomic_write, write_json
 
@@ -186,7 +187,7 @@ def train_lora(
             for key, fill in [("input_ids", pad), ("attention_mask", 0), ("labels", -100)]
         }
 
-    bf16 = torch.cuda.is_bf16_supported()
+    bf16 = supports_native_bf16(torch)
     arguments = TrainingArguments(
         output_dir=str(output_dir),
         num_train_epochs=epochs,

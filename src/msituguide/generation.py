@@ -7,6 +7,7 @@ from typing import Any, Protocol
 
 from msituguide.config import Settings
 from msituguide.models import DraftAnswer, Question, SearchHit
+from msituguide.runtime import supports_native_bf16
 
 
 class ModelUnavailable(RuntimeError):
@@ -99,7 +100,7 @@ class GemmaGenerator:
             )
         dtype = (
             torch.bfloat16
-            if cuda and torch.cuda.is_bf16_supported()
+            if cuda and supports_native_bf16(torch)
             else (torch.float16 if cuda else torch.float32)
         )
         kwargs: dict[str, Any] = {
