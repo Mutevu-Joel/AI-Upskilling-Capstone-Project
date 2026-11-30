@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+from pathlib import Path
 
 from pydantic import ValidationError
 
@@ -111,6 +113,18 @@ def create_guide(settings: Settings) -> Guide:
     corpus = load_corpus(settings.corpus_path)
     if settings.adapter_dir is not None:
         manifest = json.loads((settings.adapter_dir.parent / "experiment.json").read_text())
+        if (
+            manifest.get("training_kind") == "unreviewed_extractive_contract"
+            and not settings.allow_research_adapter
+        ):
+            raise ValueError(
+                "This adapter is unreviewed research; explicitly enable research adapters"
+            )
+        for name, checksum in manifest.get("adapter_sha256", {}).items():
+            if name != Path(name).name:
+                raise ValueError("Invalid adapter artifact filename")
+            if hashlib.sha256((settings.adapter_dir / name).read_bytes()).hexdigest() != checksum:
+                raise ValueError("Adapter artifact checksum mismatch")
         if manifest["data"]["corpus_fingerprint"] != corpus.fingerprint:
             raise ValueError(
                 "Adapter was trained against a different corpus; review/re-evaluate it first"

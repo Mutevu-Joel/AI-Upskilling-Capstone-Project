@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import platform
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -103,10 +105,25 @@ def encode_example(tokenizer: Any, row: dict[str, Any], max_length: int) -> dict
 
 def load_export(
     directory: Path,
+    *,
+    allow_research: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     manifest = json.loads((directory / "manifest.json").read_text())
-    if manifest.get("test_included") is not False or not manifest.get("reviewed_by"):
+    research = manifest.get("training_kind") == "unreviewed_extractive_contract"
+    if research and not allow_research:
+        raise ValueError(
+            "Unreviewed contract data requires explicit --research; it is not approved"
+        )
+    if manifest.get("test_included") is not False or (
+        not research and not manifest.get("reviewed_by")
+    ):
         raise ValueError("Missing review metadata or held-out test protection")
+    if research and (
+        manifest.get("human_approved") is not False
+        or manifest.get("release_status") != "research_only"
+        or manifest.get("reviewed_by") != []
+    ):
+        raise ValueError("Research export cannot masquerade as expert-approved data")
     splits = []
     for split in ["train", "validation"]:
         data = (directory / f"{split}.jsonl").read_bytes()
@@ -118,13 +135,25 @@ def load_export(
         splits.append(rows)
     if {r["scenario_id"] for r in splits[0]}.intersection(r["scenario_id"] for r in splits[1]):
         raise ValueError("Scenario leakage in exported data")
+    if research:
+        held_out = set(manifest.get("held_out_scenarios", []))
+        for row in [*splits[0], *splits[1]]:
+            if row["scenario_id"] in held_out or row.get("human_approved") is not False:
+                raise ValueError("Invalid research provenance or held-out scenario leakage")
+            DraftAnswer.model_validate_json(row["output"])
     return splits[0], splits[1], manifest
 
 
 def train_lora(
-    directory: Path, output_dir: Path, settings: Settings, *, epochs: int = 3, seed: int = 42
+    directory: Path,
+    output_dir: Path,
+    settings: Settings,
+    *,
+    epochs: int = 3,
+    seed: int = 42,
+    research: bool = False,
 ) -> dict[str, Any]:
-    train_rows, validation_rows, data_manifest = load_export(directory)
+    train_rows, validation_rows, data_manifest = load_export(directory, allow_research=research)
     if (
         settings.model_id != "google/gemma-3-1b-it"
         or settings.quantization != "none"
@@ -219,8 +248,16 @@ def train_lora(
         data_collator=collate,
         callbacks=[EarlyStoppingCallback(early_stopping_patience=2)],
     )
+    initial_validation = trainer.evaluate()
     result = trainer.train()
+    final_validation = trainer.evaluate()
     model.save_pretrained(output_dir / "adapter", safe_serialization=True)
+    try:
+        code_revision = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        code_revision = None
     manifest = {
         "base_model": settings.model_id,
         "base_revision": generator.resolved_revision,
@@ -229,6 +266,28 @@ def train_lora(
         "learning_rate": 5e-5,
         "epochs_requested": epochs,
         "metrics": result.metrics,
+        "initial_validation": initial_validation,
+        "final_validation": final_validation,
+        "loss_history": trainer.state.log_history,
+        "training_kind": data_manifest.get("training_kind", "expert_reviewed"),
+        "release_status": "research_only",
+        "code_revision": code_revision,
+        "runtime": {
+            "python": platform.python_version(),
+            "torch": torch.__version__,
+            "gpu": torch.cuda.get_device_name(0),
+            "native_bfloat16": bf16,
+            "peak_allocated_gb": torch.cuda.max_memory_allocated() / 1e9,
+        },
+        "parameters": {
+            "trainable": sum(p.numel() for p in model.parameters() if p.requires_grad),
+            "total": sum(p.numel() for p in model.parameters()),
+        },
+        "adapter_sha256": {
+            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted((output_dir / "adapter").iterdir())
+            if path.is_file()
+        },
         "data": data_manifest,
         "warning": "Validation loss is not factual accuracy. Run the same held-out bilingual evaluation before accepting this adapter.",
     }

@@ -18,6 +18,7 @@ class Settings(Record):
     model_id: str = "google/gemma-3-1b-it"
     model_revision: str = "main"
     adapter_dir: Path | None = None
+    allow_research_adapter: bool = False
     embedding_model: str = "intfloat/multilingual-e5-small"
     quantization: Literal["none", "int8", "int4"] = "none"
     max_new_tokens: int = Field(default=384, ge=32, le=1024)
@@ -33,6 +34,7 @@ class Settings(Record):
             "model_id": "MSITUGUIDE_MODEL_ID",
             "model_revision": "MSITUGUIDE_MODEL_REVISION",
             "adapter_dir": "MSITUGUIDE_ADAPTER_DIR",
+            "allow_research_adapter": "MSITUGUIDE_ALLOW_RESEARCH_ADAPTER",
             "embedding_model": "MSITUGUIDE_EMBEDDING_MODEL",
             "quantization": "MSITUGUIDE_QUANTIZATION",
         }

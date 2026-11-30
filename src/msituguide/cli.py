@@ -19,6 +19,7 @@ from msituguide.ingest import prepare_corpus
 from msituguide.memory import inference_memory_gb, training_memory_gb
 from msituguide.models import Question
 from msituguide.policy import DISCLAIMER
+from msituguide.research import export_research_training
 from msituguide.retrieval import build_embeddings
 from msituguide.service import create_guide
 from msituguide.sources import load_sources
@@ -36,6 +37,7 @@ def parser() -> argparse.ArgumentParser:
     root.add_argument("--model-id")
     root.add_argument("--model-revision")
     root.add_argument("--adapter-dir", type=Path)
+    root.add_argument("--allow-research-adapter", action="store_true", default=None)
     root.add_argument("--quantization", choices=["none", "int8", "int4"])
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("sources", help="Print the pinned source registry")
@@ -48,7 +50,7 @@ def parser() -> argparse.ArgumentParser:
     ask.add_argument("question")
     ask.add_argument("--language", choices=["en", "sw"], default="en")
     ask.add_argument("--json", action="store_true")
-    for name in ["evaluate", "benchmark", "export-training"]:
+    for name in ["evaluate", "benchmark", "export-training", "export-research-training"]:
         command = commands.add_parser(name)
         command.add_argument(
             "--cases", type=Path, help="Defaults to unreviewed candidate questions"
@@ -56,7 +58,7 @@ def parser() -> argparse.ArgumentParser:
         command.add_argument(
             "--split",
             choices=["train", "validation", "test", "all"],
-            default="all" if name == "export-training" else "test",
+            default="all" if name.startswith("export-") else "test",
         )
         command.add_argument("--output", type=Path, default=Path("reports") / name)
     review = commands.add_parser(
@@ -67,6 +69,9 @@ def parser() -> argparse.ArgumentParser:
     train.add_argument("directory", type=Path)
     train.add_argument("--output", type=Path, required=True)
     train.add_argument("--epochs", type=int, default=3)
+    train.add_argument(
+        "--research", action="store_true", help="Unreviewed contract-training experiment only"
+    )
     memory = commands.add_parser("memory", help="Course memory estimates in decimal GB")
     memory.add_argument("--params", type=float, default=1e9)
     memory.add_argument("--bytes-per-param", type=float, default=2)
@@ -91,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
                 "model_id",
                 "model_revision",
                 "adapter_dir",
+                "allow_research_adapter",
                 "quantization",
             ]
             if getattr(args, key) is not None
@@ -132,7 +138,12 @@ def main(argv: list[str] | None = None) -> int:
                     print(
                         f"{citation.title}\n{citation.version}\n{citation.url}#page={citation.page}"
                     )
-        elif args.command in {"evaluate", "benchmark", "export-training"}:
+        elif args.command in {
+            "evaluate",
+            "benchmark",
+            "export-training",
+            "export-research-training",
+        }:
             cases = [
                 c for c in load_cases(args.cases) if args.split == "all" or c.split == args.split
             ]
@@ -142,11 +153,20 @@ def main(argv: list[str] | None = None) -> int:
                 "evaluate": evaluate,
                 "benchmark": benchmark,
                 "export-training": export_training,
+                "export-research-training": export_research_training,
             }[args.command]
             result = operation(create_guide(settings), cases, args.output)
             _json({key: value for key, value in result.items() if key != "rows"})
         elif args.command == "train":
-            _json(train_lora(args.directory, args.output, settings, epochs=args.epochs))
+            _json(
+                train_lora(
+                    args.directory,
+                    args.output,
+                    settings,
+                    epochs=args.epochs,
+                    research=args.research,
+                )
+            )
         elif args.command == "review-summary":
             _json(summarize_review(args.path))
         elif args.command == "memory":
