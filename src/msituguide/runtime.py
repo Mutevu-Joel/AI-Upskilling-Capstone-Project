@@ -13,6 +13,4 @@ def supports_native_bf16(torch: Any) -> bool:
         return bool(torch.cuda.is_bf16_supported(including_emulation=False))
     except TypeError:
         # Older supported Torch versions do not expose including_emulation.
-        return bool(
-            torch.cuda.get_device_capability()[0] >= 8 and torch.cuda.is_bf16_supported()
-        )
+        return bool(torch.cuda.get_device_capability()[0] >= 8 and torch.cuda.is_bf16_supported())
