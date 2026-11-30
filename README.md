@@ -56,6 +56,8 @@ Start with Gemma 3 **1B Instruct**. `--model-id google/gemma-3-4b-it` supports a
 
 Generation uses token-level JSON-schema constraints with `lm-format-enforcer`: status values, field types, answer length and available passage IDs are restricted during decoding. The application still validates the result and refuses invalid/truncated output. This controls structure, **not factual accuracy, citation entailment or translation quality**; independent human evaluation remains required.
 
+Real Gemma 3 1B inference has now run on CPU and a free Colab T4. The paired English/Kiswahili diagnostic exposed repeated citation IDs and an English response to the Kiswahili prompt; the application rejected both outputs. This is an executed integration check, **not a passing bilingual-quality evaluation or a trained forestry model**. See the [verification record](docs/VERIFICATION.md) for exact revisions, runtime conditions and limitations.
+
 On supported CUDA systems only:
 
 ```bash

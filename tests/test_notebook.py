@@ -72,8 +72,13 @@ def test_notebook_smoke_directly_calls_generator_for_each_language(monkeypatch):
     monkeypatch.setattr("msituguide.service.create_guide", lambda _: guide)
     monkeypatch.setattr("msituguide.storage.write_json", lambda path, report: saved.append(report))
     code = "".join(notebook_cells()["gemma-smoke"]["source"])
-    exec(compile(code, "colab-smoke-fixture", "exec"), {"Path": Path})
+    exec(
+        compile(code, "colab-smoke-fixture", "exec"),
+        {"Path": Path, "subprocess": SimpleNamespace(check_output=lambda *_, **kw: "fixture-code")},
+    )
     assert calls == ["en", "sw"]
     assert len(saved) == 3  # two checkpoints and the final manifest
     assert saved[-1]["kind"] == "unreviewed_real_inference_smoke_check"
     assert len(saved[-1]["records"]) == 2
+    assert [row["language"] for row in saved[-1]["records"]] == ["en", "sw"]
+    assert saved[-1]["code_revision"] == "fixture-code"
