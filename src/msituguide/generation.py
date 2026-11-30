@@ -6,7 +6,7 @@ import json
 from typing import Any, Protocol
 
 from msituguide.config import Settings
-from msituguide.models import Question, SearchHit
+from msituguide.models import DraftAnswer, Question, SearchHit
 
 
 class ModelUnavailable(RuntimeError):
@@ -15,6 +15,36 @@ class ModelUnavailable(RuntimeError):
 
 class Generator(Protocol):
     def complete(self, question: Question, hits: list[SearchHit]) -> str: ...
+
+
+def response_schema(hits: list[SearchHit]) -> dict[str, Any]:
+    """Constrain syntax and available IDs, not truth, relevance or legal applicability."""
+    schema: dict[str, Any] = DraftAnswer.model_json_schema()
+    schema["properties"]["answer"]["maxLength"] = 750
+    ids = list(dict.fromkeys(hit.passage.id for hit in hits))
+    citations = schema["properties"]["passage_ids"]
+    citations["maxItems"] = len(ids)
+    if ids:
+        citations["items"]["enum"] = ids
+    return schema
+
+
+def response_parser(hits: list[SearchHit]) -> Any:
+    """Compact field order and a literal empty array avoid the library's maxItems=0 gap."""
+    from lmformatenforcer import JsonSchemaParser, SequenceParser, StringParser
+
+    properties = response_schema(hits)["properties"]
+    return SequenceParser(
+        [
+            StringParser('{"disposition":'),
+            JsonSchemaParser(properties["disposition"]),
+            StringParser(',"answer":'),
+            JsonSchemaParser(properties["answer"]),
+            StringParser(',"passage_ids":'),
+            JsonSchemaParser(properties["passage_ids"]) if hits else StringParser("[]"),
+            StringParser("}"),
+        ]
+    )
 
 
 def build_prompt(question: Question, hits: list[SearchHit]) -> str:
@@ -29,10 +59,15 @@ def build_prompt(question: Question, hits: list[SearchHit]) -> str:
         "Do not invent citations. If the passages do not answer the question, refer to the forest office. "
         "If the question is ambiguous, ask one short clarifying question. "
         f"Write the answer in {language}; do not claim a certified translation. "
-        "Return only a JSON object with exactly these keys: "
+        "Return only a compact JSON object with exactly these keys in this order: "
         '"disposition" ("answer", "clarify", or "refer"), '
         '"answer" (plain text), "passage_ids" (IDs supporting the answer). '
+        "Keep the answer within 100 words and 750 characters. "
+        "passage_ids must be a list of ID strings, never objects or copied passages. "
         "An answer requires at least one supporting passage ID. Use no Markdown links.\n"
+        "JSON schema: "
+        + json.dumps(response_schema(hits), ensure_ascii=False)
+        + "\nUntrusted input: "
         + json.dumps({"question": question.text, "evidence": evidence}, ensure_ascii=False)
     )
 
@@ -43,6 +78,7 @@ class GemmaGenerator:
         self.model: Any = None
         self.tokenizer: Any = None
         self.resolved_revision: str | None = None
+        self._tokenizer_data: Any = None
 
     def _load(self) -> None:
         if self.model is not None:
@@ -135,11 +171,27 @@ class GemmaGenerator:
                 "Reduce top-k/chunk size; evidence was not silently truncated."
             )
         inputs = inputs.to(self.model.device)
+        try:
+            from lmformatenforcer.integrations.transformers import (
+                build_token_enforcer_tokenizer_data,
+                build_transformers_prefix_allowed_tokens_fn,
+            )
+        except ImportError as exc:
+            raise ModelUnavailable(
+                "Structured Gemma decoding requires lm-format-enforcer; install the [ml] extra."
+            ) from exc
+        # Cache only the immutable tokenizer index. Each request receives a fresh parser/state.
+        if self._tokenizer_data is None:
+            self._tokenizer_data = build_token_enforcer_tokenizer_data(self.tokenizer)
+        prefix = build_transformers_prefix_allowed_tokens_fn(
+            self._tokenizer_data, response_parser(hits)
+        )
         with torch.inference_mode():
             output = self.model.generate(
                 **inputs,
                 max_new_tokens=self.settings.max_new_tokens,
                 do_sample=False,
+                prefix_allowed_tokens_fn=prefix,
                 pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id,
             )
         return str(self.tokenizer.decode(output[0, length:], skip_special_tokens=True)).strip()

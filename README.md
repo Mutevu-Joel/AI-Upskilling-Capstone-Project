@@ -54,6 +54,8 @@ msituguide --backend gemma --retrieval hybrid ask 'Explain the forest agreement 
 
 Start with Gemma 3 **1B Instruct**. `--model-id google/gemma-3-4b-it` supports a separately evaluated larger-model experiment, subject to access and memory. Pin `--model-revision COMMIT_SHA` for repeatable comparisons; a loaded model's resolved revision is recorded in benchmark manifests. No remote model code is enabled. A configured Gemma failure is reported, not silently replaced with a fake model response.
 
+Generation uses token-level JSON-schema constraints with `lm-format-enforcer`: status values, field types, answer length and available passage IDs are restricted during decoding. The application still validates the result and refuses invalid/truncated output. This controls structure, **not factual accuracy, citation entailment or translation quality**; independent human evaluation remains required.
+
 On supported CUDA systems only:
 
 ```bash
