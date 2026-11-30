@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "corpus_fingerprint": "1b81f970dcb9f2e003dc6e4aa15409253b20169ac7b86e7b465f638887246d34",
+  "source_count": 3,
+  "passage_count": 427,
+  "sha256": {
+    "corpus.json": "23773573aef62b147f435f5a582ec3fbd6d29c308b97dba25e8e5e10cb5f4352",
+    "policy.json": "f8b1742c314772a4ff5187709da6594e582b875eb6f37d258bdee7cd55d6544f"
+  },
+  "engine": "browser_bm25_evidence_only",
+  "privacy": "Queries are processed in the browser, not sent to a model or application server.",
+  "warning": "Dated source snapshots pending expert review; not legal advice or permission."
+}

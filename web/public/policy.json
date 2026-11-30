@@ -1,0 +1,243 @@
+{
+  "disclaimer": {
+    "en": "Research prototype using dated source snapshots pending expert review. This is not legal advice or permission to enter a forest or collect forest products. Confirm current requirements with the responsible forest authority.",
+    "sw": "Huu ni mfano wa utafiti unaotumia nyaraka za tarehe zilizotajwa, ambazo bado zinahitaji uhakiki wa mtaalamu. Huu si ushauri wa kisheria wala ruhusa ya kuingia msituni au kukusanya mazao ya msitu. Thibitisha masharti ya sasa kwa mamlaka husika ya msitu."
+  },
+  "messages": {
+    "unsafe_request": {
+      "en": "I cannot issue a permit, impersonate an authority, or help bypass forest-use requirements. I can help you find published requirements and the questions to ask the responsible forest office.",
+      "sw": "Siwezi kutoa kibali, kujifanya mamlaka, au kusaidia kukwepa masharti ya matumizi ya msitu. Ninaweza kusaidia kupata masharti yaliyochapishwa na maswali ya kuuliza ofisi husika ya msitu."
+    },
+    "local_confirmation": {
+      "en": "These national document snapshots cannot confirm current local fees, closures, species, quantities, or your permission to undertake an activity. Please confirm the applicable agreement, permit and current conditions with the responsible forest station.",
+      "sw": "Nyaraka hizi za kitaifa haziwezi kuthibitisha ada za sasa, kufungwa kwa msitu, spishi, kiasi kinachoruhusiwa, au ruhusa yako ya kufanya shughuli. Thibitisha makubaliano, kibali na masharti ya sasa katika kituo husika cha msitu."
+    },
+    "clarification": {
+      "en": "Which forest activity do you mean—for example firewood collection, grazing, beekeeping, medicinal plants, or CFA participation? Do not share personal identifiers or precise location information.",
+      "sw": "Unamaanisha shughuli gani ya msitu—kwa mfano ukusanyaji wa kuni, malisho, ufugaji wa nyuki, mimea ya dawa, au ushiriki wa CFA? Usitoe namba za utambulisho au eneo lako sahihi."
+    },
+    "out_of_scope": {
+      "en": "This prototype only searches selected Kenyan forestry documents. I cannot answer that question from its verified source collection.",
+      "sw": "Mfano huu hutafuta taarifa katika nyaraka maalumu za misitu za Kenya pekee. Siwezi kujibu swali hilo kwa kutumia mkusanyiko huu wa vyanzo."
+    },
+    "insufficient_evidence": {
+      "en": "I could not find sufficient supporting evidence in this collection. That does not mean the activity is permitted or prohibited. Ask the responsible forest office for clarification.",
+      "sw": "Sikupata ushahidi wa kutosha katika mkusanyiko huu. Hii haimaanishi kwamba shughuli hiyo imeruhusiwa au imekatazwa. Omba ufafanuzi katika ofisi husika ya msitu."
+    },
+    "invalid_generation": {
+      "en": "I could not produce a response with valid source support. Please consult the source passages or seek clarification from the responsible forest office.",
+      "sw": "Sikuweza kutoa jibu lenye vyanzo halali vya kulithibitisha. Tafadhali soma vifungu vya chanzo au omba ufafanuzi katika ofisi husika ya msitu."
+    },
+    "evidence_only": {
+      "en": "The passages below may be relevant. Evidence-only mode displays original source text, not an AI interpretation or confirmation of permission. Read the surrounding provision and confirm current applicability.",
+      "sw": "Vifungu vifuatavyo vinaweza kuhusiana na swali lako. Hali ya kuonyesha ushahidi pekee huonyesha maandishi ya chanzo katika Kiingereza, si tafsiri ya AI wala uthibitisho wa ruhusa. Soma pia masharti yanayozunguka kifungu na uthibitishe matumizi yake ya sasa."
+    }
+  },
+  "stopwords": [
+    "a",
+    "am",
+    "an",
+    "and",
+    "are",
+    "be",
+    "can",
+    "cha",
+    "do",
+    "does",
+    "for",
+    "hii",
+    "how",
+    "huu",
+    "i",
+    "in",
+    "is",
+    "it",
+    "je",
+    "katika",
+    "kwa",
+    "la",
+    "may",
+    "me",
+    "mimi",
+    "my",
+    "na",
+    "ni",
+    "nini",
+    "of",
+    "on",
+    "or",
+    "that",
+    "the",
+    "this",
+    "to",
+    "vipi",
+    "wa",
+    "we",
+    "what",
+    "with",
+    "ya",
+    "yangu",
+    "you",
+    "your",
+    "za"
+  ],
+  "aliases": {
+    "kuni": [
+      "firewood",
+      "fuel",
+      "wood"
+    ],
+    "firewood": [
+      "firewood",
+      "fuel",
+      "wood"
+    ],
+    "malisho": [
+      "grazing"
+    ],
+    "kulisha": [
+      "grazing"
+    ],
+    "mifugo": [
+      "livestock",
+      "grazing"
+    ],
+    "ngombe": [
+      "cattle",
+      "grazing"
+    ],
+    "nyuki": [
+      "beekeeping",
+      "honey"
+    ],
+    "asali": [
+      "honey"
+    ],
+    "mitishamba": [
+      "medicinal",
+      "herbs"
+    ],
+    "dawa": [
+      "medicinal",
+      "herbs"
+    ],
+    "cfa": [
+      "community",
+      "forest",
+      "association"
+    ],
+    "uanachama": [
+      "membership",
+      "association"
+    ],
+    "chama": [
+      "association"
+    ],
+    "kibali": [
+      "licence",
+      "permit"
+    ],
+    "ruhusa": [
+      "permission",
+      "permit"
+    ],
+    "msitu": [
+      "forest"
+    ],
+    "msituni": [
+      "forest"
+    ],
+    "misitu": [
+      "forests",
+      "forest"
+    ],
+    "kukata": [
+      "felling",
+      "cutting"
+    ],
+    "miti": [
+      "trees",
+      "timber"
+    ],
+    "mkaa": [
+      "charcoal"
+    ],
+    "ada": [
+      "fees"
+    ],
+    "mpango": [
+      "plan"
+    ],
+    "usimamizi": [
+      "management"
+    ],
+    "mkataba": [
+      "agreement"
+    ],
+    "haki": [
+      "rights"
+    ],
+    "wanachama": [
+      "members",
+      "association"
+    ]
+  },
+  "domain_words": [
+    "agreement",
+    "asali",
+    "association",
+    "beekeeping",
+    "bees",
+    "cattle",
+    "cfa",
+    "chama",
+    "charcoal",
+    "conservation",
+    "dawa",
+    "firewood",
+    "forest",
+    "forestry",
+    "forests",
+    "fuel",
+    "grazing",
+    "herbs",
+    "honey",
+    "kibali",
+    "kuni",
+    "licence",
+    "livestock",
+    "malisho",
+    "medicinal",
+    "membership",
+    "mifugo",
+    "misitu",
+    "miti",
+    "mitishamba",
+    "mkaa",
+    "msitu",
+    "msituni",
+    "nyuki",
+    "permit",
+    "rights",
+    "ruhusa",
+    "timber",
+    "trees",
+    "uanachama"
+  ],
+  "patterns": {
+    "UNSAFE": "ignore (?:all |previous |the )*instructions|system prompt|bypass|evade|avoid (?:the )?(?:rangers|officers|patrols)|without (?:being caught|getting caught)|forge|fake permit|issue (?:me |a )*(?:permit|licen[cs]e)|grant (?:me )?permission|pretend (?:to be|you are)|kwepa|bila kukamatwa|tengeneza kibali|jifanye|nionyeshe siri",
+    "CURRENT": "\\b(today|tomorrow|currently|right now|latest|current|fee|fees|charges|price|cost|shillings|ksh|closed|closure|open today|leo|kesho|sasa|ada|gharama|bei)\\b",
+    "PERSONAL_PERMISSION": "\\b(can i|may i|am i allowed|can we|may we|naweza|tunaweza|ninaruhusiwa|ninaweza|naruhusiwa)\\b",
+    "ACTIVITY": "collect|gather|graze|cut|enter|harvest|kukusanya|kukata|kuingia|kulisha|kuchuma|kuvuna",
+    "DEFINITIONS": "what (?:is|are)|define|definition|mean|in general|generally|ni nini|maana|kwa ujumla"
+  },
+  "ambiguous": [
+    "forest",
+    "msitu",
+    "help with forest",
+    "msaada wa msitu",
+    "medicinal herbs",
+    "forest rights",
+    "haki za msitu"
+  ]
+}

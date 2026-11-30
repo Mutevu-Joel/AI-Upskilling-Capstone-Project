@@ -25,6 +25,7 @@ from msituguide.service import create_guide
 from msituguide.sources import load_sources
 from msituguide.storage import load_corpus
 from msituguide.training import export_training, train_lora
+from msituguide.web_export import export_web_data
 
 
 def parser() -> argparse.ArgumentParser:
@@ -46,6 +47,10 @@ def parser() -> argparse.ArgumentParser:
     )
     prepare.add_argument("--sources", type=Path, help="Explicit reviewed replacement registry")
     commands.add_parser("embed", help="Build optional pinned multilingual E5 embeddings")
+    web = commands.add_parser(
+        "export-web", help="Export public evidence snapshots for the static web app"
+    )
+    web.add_argument("--output", type=Path, default=Path("web/public"))
     ask = commands.add_parser("ask", help="Answer one question without retaining it")
     ask.add_argument("question")
     ask.add_argument("--language", choices=["en", "sw"], default="en")
@@ -122,6 +127,8 @@ def main(argv: list[str] | None = None) -> int:
                     load_corpus(settings.corpus_path), settings.data_dir, settings.embedding_model
                 )
             )
+        elif args.command == "export-web":
+            _json(export_web_data(load_corpus(settings.corpus_path), args.output))
         elif args.command == "ask":
             answer = create_guide(settings).answer(
                 Question(text=args.question, language=args.language)
