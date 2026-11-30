@@ -10,6 +10,8 @@ Ask about firewood, grazing, honey, medicinal plants, or community forest associ
 
 Python 3.11 or 3.12 is recommended. Run commands from this repository's root.
 
+The Colab workflow also accounts for Python 3.13: its ML dependencies select NumPy 2.1+ instead of trying to compile NumPy 1.x. Older Python environments retain NumPy 1.x for compatibility with legacy Torch wheels. Use the notebook's runtime preflight and real-inference smoke check to verify a particular GPU environment; passing unit tests is not proof that model inference or training ran.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
