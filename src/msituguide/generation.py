@@ -30,9 +30,11 @@ def response_schema(hits: list[SearchHit]) -> dict[str, Any]:
 
 
 def response_parser(hits: list[SearchHit]) -> Any:
-    """Compact field order and a literal empty array avoid the library's maxItems=0 gap."""
+    """Keep the fast JSON parser; handle its maxItems=0 gap only for no-evidence ablations."""
     from lmformatenforcer import JsonSchemaParser, SequenceParser, StringParser
 
+    if hits:
+        return JsonSchemaParser(response_schema(hits))
     properties = response_schema(hits)["properties"]
     return SequenceParser(
         [
@@ -41,7 +43,7 @@ def response_parser(hits: list[SearchHit]) -> Any:
             StringParser(',"answer":'),
             JsonSchemaParser(properties["answer"]),
             StringParser(',"passage_ids":'),
-            JsonSchemaParser(properties["passage_ids"]) if hits else StringParser("[]"),
+            StringParser("[]"),
             StringParser("}"),
         ]
     )

@@ -56,3 +56,9 @@ def test_no_evidence_contract_allows_only_empty_citation_list():
 def test_each_request_has_fresh_schema(hits):
     response_schema(hits)["properties"]["answer"]["maxLength"] = 1
     assert response_schema(hits)["properties"]["answer"]["maxLength"] == 750
+
+
+def test_retrieved_context_uses_fast_native_json_parser(hits):
+    from lmformatenforcer import JsonSchemaParser
+
+    assert isinstance(response_parser(hits), JsonSchemaParser)
