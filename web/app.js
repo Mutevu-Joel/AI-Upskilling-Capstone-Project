@@ -5,6 +5,9 @@ let engine;
 const language = () => $("#language").value;
 const examples = {
   en: {
+    grazing: "Can I graze livestock in a forest?",
+    cutting: "Can I cut trees in a forest?",
+    planting: "Can I plant trees in a forest?",
     honey:
       "What does section 49 of the 2016 forest Act say about honey and CFA agreements?",
     cfa: "What does the 2016 forest Act say about forming a community forest association?",
@@ -13,12 +16,35 @@ const examples = {
     local: "Can I collect firewood in Karura today?",
   },
   sw: {
+    grazing: "Naweza kuchunga mifugo msituni?",
+    cutting: "Naweza kukata miti msituni?",
+    planting: "Naweza kupanda miti msituni?",
     honey:
       "Kifungu cha 49 cha Sheria ya Misitu ya 2016 kinasema nini kuhusu asali?",
     cfa: "Sheria ya Misitu ya 2016 inasema nini kuhusu kuanzisha chama cha jamii cha msitu?",
     medicinal:
       "Sheria ya Misitu ya 2016 inasema nini kuhusu ukusanyaji wa mitishamba?",
     local: "Naweza kukusanya kuni msituni leo?",
+  },
+};
+const exampleLabels = {
+  en: {
+    grazing: "Can I graze?",
+    cutting: "Can I cut trees?",
+    planting: "Can I plant trees?",
+    honey: "Honey & beekeeping",
+    cfa: "CFA participation",
+    medicinal: "Medicinal plants",
+    local: "Local permission",
+  },
+  sw: {
+    grazing: "Naweza kuchunga?",
+    cutting: "Naweza kukata miti?",
+    planting: "Naweza kupanda miti?",
+    honey: "Asali na ufugaji wa nyuki",
+    cfa: "Ushiriki wa CFA",
+    medicinal: "Mitishamba",
+    local: "Ruhusa ya eneo",
   },
 };
 function node(tag, text, className) {
@@ -70,9 +96,13 @@ function renderSources() {
 }
 function renderAnswer(answer) {
   const sw = answer.language === "sw";
+  $("#asked-question").textContent = $("#question").value;
   $("#results").hidden = false;
-  $("#result-title").textContent =
-    answer.disposition === "evidence"
+  $("#result-title").textContent = answer.guidance?.length
+    ? sw
+      ? "Jibu la jumla, lenye vyanzo"
+      : "A practical, source-linked answer"
+    : answer.disposition === "evidence"
       ? sw
         ? "Vifungu vinavyoweza kuhusiana"
         : "Relevant source evidence"
@@ -83,11 +113,41 @@ function renderAnswer(answer) {
         : sw
           ? "Thibitisha katika ofisi husika"
           : "Confirm with the responsible office";
-  $("#answer-text").textContent = answer.text;
+  $("#answer-text").textContent = answer.introduction || answer.text;
+  const guidance = $("#guidance");
+  guidance.replaceChildren();
+  for (const item of answer.guidance || []) {
+    const card = node("article", undefined, "guidance-card");
+    card.append(node("h3", item.title), node("p", item.text));
+    const links = node("div", undefined, "guidance-sources");
+    links.append(node("span", sw ? "Vyanzo: " : "Sources: "));
+    for (const id of item.passage_ids) {
+      const index = answer.citations.findIndex((passage) => passage.id === id);
+      const link = node("a", `[${index + 1}]`);
+      link.href = `#source-${index + 1}`;
+      link.setAttribute(
+        "aria-label",
+        `${sw ? "Chanzo" : "Source"} ${index + 1}`,
+      );
+      links.append(link);
+    }
+    card.append(links);
+    guidance.append(card);
+  }
+  const nextSteps = $("#next-steps");
+  nextSteps.replaceChildren();
+  if (answer.next_steps?.length) {
+    nextSteps.append(node("h3", sw ? "Kabla ya kuanza" : "Before you act"));
+    const list = node("ul");
+    for (const step of answer.next_steps) list.append(node("li", step));
+    nextSteps.append(list);
+  }
   const citations = $("#citations");
+  $("#evidence-heading").hidden = !answer.citations.length;
   citations.replaceChildren();
   answer.citations.forEach((passage, index) => {
     const card = node("article", undefined, "citation");
+    card.id = `source-${index + 1}`;
     const heading = node("header");
     heading.append(
       node("h3", passage.source.title),
@@ -117,7 +177,23 @@ function renderAnswer(answer) {
     citations.append(card);
   });
   $("#result-meta").textContent =
-    `${sw ? "Ushahidi pekee" : "Evidence only"} · ${answer.reason} · corpus ${answer.corpus_fingerprint.slice(0, 12)} · no AI-generated legal interpretation`;
+    `${answer.guidance?.length ? (sw ? "Muhtasari uliotayarishwa, haujahakikiwa" : "Authored source summaries · pending review") : sw ? "Ushahidi pekee" : "Evidence only"} · ${answer.reason} · corpus ${answer.corpus_fingerprint.slice(0, 12)} · ${sw ? "Si jibu la Gemma" : "No Gemma generation in this web app"}`;
+}
+function renderTopics() {
+  document.querySelectorAll("[data-example]").forEach((button) => {
+    button.textContent = exampleLabels[language()][button.dataset.example];
+  });
+  const list = $("#topic-browser");
+  list.replaceChildren();
+  for (const topic of engine.guidance?.topics || []) {
+    const button = node("button", topic.title[language()]);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      $("#question").value = topic.title[language()];
+      $("#question").focus();
+    });
+    list.append(button);
+  }
 }
 document.querySelectorAll("[data-view]").forEach((button) =>
   button.addEventListener("click", () => {
@@ -148,13 +224,14 @@ $("#language").addEventListener("change", () => {
   if (engine) {
     $("#disclaimer").textContent = engine.policy.disclaimer[language()];
     renderSources();
+    renderTopics();
   }
   $("#search-button").textContent =
-    language() === "sw" ? "Tafuta ushahidi" : "Find evidence";
+    language() === "sw" ? "Pata jibu" : "Get an answer";
   $("#question").placeholder =
     language() === "sw"
-      ? "Kwa mfano, Sheria ya Misitu ya 2016 inasema nini kuhusu CFA?"
-      : "For example, what does the 2016 forest Act say about community forest associations?";
+      ? "Kwa mfano: Naweza kuchunga mifugo, kukata miti au kupanda miti msituni?"
+      : "For example: Can I graze livestock, cut trees or plant trees in a forest?";
   $("#results").hidden = true;
 });
 $("#question-form").addEventListener("submit", (event) => {
@@ -163,6 +240,8 @@ $("#question-form").addEventListener("submit", (event) => {
   if (!engine) return;
   try {
     renderAnswer(engine.answer($("#question").value, language()));
+    $("#result-title").focus({ preventScroll: true });
+    $("#results").scrollIntoView({ block: "start" });
   } catch (error) {
     $("#error").textContent = error.message;
     $("#error").hidden = false;
@@ -188,22 +267,24 @@ try {
   const response = await fetch("./data/manifest.json", { cache: "no-cache" });
   if (!response.ok) throw new Error("The evidence manifest is unavailable.");
   const manifest = await response.json();
-  const [corpus, policy] = await Promise.all([
+  const [corpus, policy, guidance] = await Promise.all([
     checkedJSON("./data/corpus.json", manifest.sha256["corpus.json"]),
     checkedJSON("./data/policy.json", manifest.sha256["policy.json"]),
+    checkedJSON("./data/guidance.json", manifest.sha256["guidance.json"]),
   ]);
   if (
     corpus.fingerprint !== manifest.corpus_fingerprint ||
     corpus.passages.length !== manifest.passage_count
   )
     throw new Error("Inconsistent evidence manifest.");
-  engine = new EvidenceEngine(corpus, policy);
+  engine = new EvidenceEngine(corpus, policy, guidance);
   $("#passage-count").textContent = String(corpus.passages.length);
   $("#source-count").textContent = String(corpus.sources.length);
   $("#disclaimer").textContent = policy.disclaimer[language()];
   renderSources();
+  renderTopics();
   $("#search-button").disabled = false;
-  $("#search-button").textContent = "Find evidence";
+  $("#search-button").textContent = "Get an answer";
 } catch (error) {
   $("#error").textContent = error.message;
   $("#error").hidden = false;

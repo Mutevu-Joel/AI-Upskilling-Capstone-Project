@@ -406,6 +406,12 @@ textarea::placeholder {
 }
 .results {
   margin: 34px 0;
+  scroll-margin-top: 24px;
+}
+#asked-question {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--forest);
 }
 .results-heading {
   display: flex;
@@ -425,6 +431,72 @@ textarea::placeholder {
   color: #5a7062;
   font-size: 15px;
   max-width: 850px;
+  white-space: pre-line;
+}
+.guidance-card {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: 9px;
+  padding: 20px 22px;
+  background: white;
+  margin: 18px 0;
+}
+.guidance-card h3,
+#next-steps h3 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+.guidance-card p {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  color: #294f3d;
+}
+.guidance-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.guidance-sources a {
+  padding: 2px 5px;
+}
+#next-steps:not(:empty) {
+  padding: 20px 22px;
+  background: #e8f1e8;
+  border-radius: 9px;
+  margin: 24px 0;
+}
+#next-steps ul {
+  padding-left: 22px;
+  margin-bottom: 0;
+}
+#next-steps li {
+  margin: 10px 0;
+}
+.topic-picker {
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+.topic-picker summary {
+  cursor: pointer;
+}
+#topic-browser {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+#topic-browser button {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 6px;
+  color: var(--forest);
+}
+.citation {
+  scroll-margin-top: 24px;
 }
 .citation {
   background: white;

@@ -1,0 +1,832 @@
+{
+  "schema_version": 1,
+  "corpus_fingerprint": "1b81f970dcb9f2e003dc6e4aa15409253b20169ac7b86e7b465f638887246d34",
+  "review_status": "pending",
+  "context_pattern": "\\b(forests?|forestry|trees?|timber|wood|firewood|graz(?:e|ing)|livestock|cattle|honey|bees?|cfa|medicinal|herbs|msitu|msituni|misitu|miti|mbao|kuni|mifugo|malisho|asali|nyuki|chama|uanachama|mitishamba)\\b",
+  "authorship": "Developer-authored bilingual summaries of the specified snapshots; not model generation or expert-approved legal advice.",
+  "scope": {
+    "en": "General explanation of the listed, dated source snapshots—not a decision about your forest or your permission. Later amendments and local conditions are not consolidated here. Kiswahili summaries are unreviewed, not certified translations.",
+    "sw": "Maelezo ya jumla ya nyaraka za tarehe zilizoorodheshwa—si uamuzi kuhusu msitu wako wala ruhusa yako. Marekebisho ya baadaye na masharti ya eneo hayajaunganishwa hapa. Muhtasari wa Kiswahili haujahakikiwa na si tafsiri iliyothibitishwa."
+  },
+  "next_steps": {
+    "en": [
+      "Confirm whether the land is a public, community or private forest; do not assume the same rules apply everywhere.",
+      "Ask the responsible forest manager or forest station which current permit, agreement and restrictions apply to the activity.",
+      "Confirm the approved area, species or products, quantities, dates and any current charges before starting. Do not share personal identifiers here."
+    ],
+    "sw": [
+      "Thibitisha kama eneo ni msitu wa umma, jamii au binafsi; usidhani masharti ni sawa kila mahali.",
+      "Uliza msimamizi au kituo husika cha msitu kuhusu kibali, makubaliano na vikwazo vya sasa vya shughuli hiyo.",
+      "Thibitisha eneo, spishi au mazao, kiasi, tarehe na ada zozote za sasa kabla ya kuanza. Usitoe taarifa za utambulisho hapa."
+    ]
+  },
+  "topics": [
+    {
+      "id": "grazing",
+      "pattern": "\\b(graz(?:e|es|ing)|grazzing|pastur(?:e|ing)|livestock|cattle|goats?|sheep|malisho|mifugo|ngombe|ng'ombe|kuchunga|kulisha)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Can I graze livestock?",
+        "sw": "Naweza kuchunga mifugo?"
+      },
+      "summary": {
+        "en": "Grazing is not automatically allowed. Section 64 of the 2016 Act snapshot restricts livestock in public or provisional forests unless covered by a licence, permit or management agreement. Section 49 lists grazing among rights a CFA agreement may confer; CFA membership alone is not a grazing permit.",
+        "sw": "Malisho hayaruhusiwi moja kwa moja. Kifungu cha 64 cha toleo la Sheria ya 2016 kinaweka sharti la leseni, kibali au makubaliano kwa mifugo katika misitu ya umma au ya muda. Kifungu cha 49 kinataja malisho miongoni mwa haki zinazoweza kutolewa kupitia makubaliano ya CFA; uanachama pekee si kibali cha malisho."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "64",
+          "page": 45,
+          "contains": [
+            "Except under a licence",
+            "livestock"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "49",
+          "page": 37,
+          "contains": [
+            "all or any",
+            "grass harvesting and grazing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tree_cutting",
+      "pattern": "\\b(logging|chainsaws?|timber|felling)\\b|\\b(cut(?:ting)?|fell|harvest(?:ing)?|chop(?:ping)?)\\b.{0,45}\\b(trees?|wood|logs?)\\b|\\b(kukata|kata|kuvuna)\\b.{0,30}\\b(miti|mti|mbao)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Can I cut or harvest trees?",
+        "sw": "Naweza kukata au kuvuna miti?"
+      },
+      "summary": {
+        "en": "Not simply because a tree is accessible or dead. The 2016 snapshot restricts cutting or removing forest produce in public or provisional forests without the applicable licence, permit or management agreement. The harvesting rules also address licensed timber harvesting, including registered private forests. Confirm the land category and any protected-tree restrictions; this is not permission to cut a tree on your farm.",
+        "sw": "Si kwa sababu tu mti unafikika au umekufa. Toleo la 2016 linaweka masharti ya leseni, kibali au makubaliano kwa ukataji au uondoaji wa mazao katika misitu ya umma au ya muda. Kanuni za uvunaji pia zinahusu uvunaji wenye leseni, pamoja na misitu binafsi iliyosajiliwa. Thibitisha aina ya eneo na ulinzi wa spishi; haya si ruhusa ya kukata mti shambani kwako."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "64",
+          "page": 45,
+          "contains": [
+            "Except under a licence",
+            "fell, cut"
+          ]
+        },
+        {
+          "source_id": "harvesting-rules-2009",
+          "section": "4",
+          "page": 5,
+          "contains": [
+            "without a valid licence",
+            "registered private forest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tree_planting",
+      "pattern": "\\b(?:plant(?:ing)?|grow(?:ing)?|replant(?:ing)?)\\b.{0,35}\\b(?:trees?|seedlings?|forest)\\b|\\b(tree planting|tree growing|restor(?:e|ation)|reforest(?:ation)?|afforest(?:ation)?|kupanda|nipande|tupande|panda|upandaji|miche|urejeshaji)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Can I plant trees in a forest?",
+        "sw": "Naweza kupanda miti msituni?"
+      },
+      "summary": {
+        "en": "Tree planting can be part of approved forest management; it is not automatic permission to choose a forest plot yourself. Section 49 lists plantation establishment through non-resident cultivation among possible CFA agreement rights. The participation rules link that scheme to designated industrial-plantation areas and seedling protection. Arrange the planting activity with the forest manager or CFA and confirm the approved site and species.",
+        "sw": "Upandaji miti unaweza kuwa sehemu ya usimamizi wa msitu ulioidhinishwa; si ruhusa ya kujichagulia eneo msituni. Kifungu cha 49 kinataja uanzishaji wa mashamba ya miti kupitia kilimo kisicho cha makazi miongoni mwa haki za makubaliano ya CFA. Kanuni zinahusisha mpango huo na maeneo yaliyotengwa ya mashamba ya miti na ulinzi wa miche. Panga shughuli na msimamizi au CFA na uthibitishe eneo na spishi zinazofaa."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "49",
+          "page": 37,
+          "contains": [
+            "plantation establishment through non-resident cultivation"
+          ]
+        },
+        {
+          "source_id": "participation-rules-2009",
+          "section": "50",
+          "page": 20,
+          "contains": [
+            "written agreement",
+            "industrial plantations"
+          ]
+        },
+        {
+          "source_id": "participation-rules-2009",
+          "section": "56",
+          "page": 21,
+          "contains": [
+            "planting of tree seedlings",
+            "shall not interfere"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firewood",
+      "pattern": "\\b(firewood|fuelwood|fuel wood|deadwood|fallen wood|fallen branches|kuni)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Can I collect firewood or fallen branches?",
+        "sw": "Naweza kukusanya kuni au matawi yaliyoanguka?"
+      },
+      "summary": {
+        "en": "Fallen or dead wood is not a blanket exemption. Harvesting rule 20 requires a valid firewood licence for the listed forest categories and limits collection to the designated area. It describes particular fallen/waste-wood sources, including dead and fallen wood in natural forests that are not nature reserves. Confirm the applicable authority and current collection conditions first.",
+        "sw": "Kuni zilizokufa au kuanguka si msamaha wa jumla. Kanuni ya 20 ya uvunaji inahitaji leseni halali kwa aina za misitu zilizotajwa na ukusanyaji katika eneo lililotengwa. Inataja vyanzo maalumu vya kuni zilizobaki au kuanguka, ikiwemo misitu ya asili isiyo hifadhi ya mazingira. Thibitisha mamlaka husika na masharti ya sasa kabla ya kukusanya."
+      },
+      "evidence": [
+        {
+          "source_id": "harvesting-rules-2009",
+          "section": "20",
+          "page": 8,
+          "contains": [
+            "valid licence",
+            "area designated"
+          ]
+        },
+        {
+          "source_id": "harvesting-rules-2009",
+          "section": "20",
+          "page": 9,
+          "contains": [
+            "not nature reserves",
+            "fallen branches"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "honey",
+      "pattern": "\\b(honey|bee(?:s|keeping|hives?|swax)?|hives?|nyuki|asali|mizinga)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Can I keep bees or collect honey?",
+        "sw": "Naweza kufuga nyuki au kuvuna asali?"
+      },
+      "summary": {
+        "en": "Honey harvesting is a possible CFA agreement right, not an automatic entitlement. Section 64 restricts honey/beeswax collection and hive-related activities in public or provisional forests unless covered by the applicable licence, permit or management agreement. Agree the location, access and conditions with the forest manager or CFA before placing hives or harvesting.",
+        "sw": "Uvunaji wa asali ni haki inayoweza kutolewa kupitia makubaliano ya CFA, si haki ya moja kwa moja. Kifungu cha 64 kinaweka masharti kwa ukusanyaji wa asali, nta na shughuli za mizinga katika misitu ya umma au ya muda kupitia leseni, kibali au makubaliano husika. Kubaliana na msimamizi au CFA kuhusu eneo, kuingia na masharti kabla ya kuweka mizinga au kuvuna."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "49",
+          "page": 37,
+          "contains": [
+            "harvesting of honey",
+            "all or any"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "64",
+          "page": 45,
+          "contains": [
+            "Except under a licence",
+            "honey or beeswax"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal",
+      "pattern": "\\b(medicinal|herbs?|mitishamba|dawa)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Can I collect medicinal plants?",
+        "sw": "Naweza kukusanya mitishamba?"
+      },
+      "summary": {
+        "en": "Section 49 lists collection of medicinal herbs among rights that a CFA management agreement may confer, subject to the agreement and biodiversity conditions. It does not give every visitor permission to collect plants. Confirm the species, collection area and applicable authorization. These sources do not establish safe medicinal uses or dosages.",
+        "sw": "Kifungu cha 49 kinataja ukusanyaji wa mitishamba miongoni mwa haki zinazoweza kutolewa na makubaliano ya CFA, kwa kuzingatia masharti na bayoanuai. Hakimpi kila mgeni ruhusa ya kukusanya mimea. Thibitisha spishi, eneo na idhini husika. Vyanzo hivi havithibitishi matumizi salama ya dawa wala vipimo vyake."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "49",
+          "page": 37,
+          "contains": [
+            "collection of medicinal herbs",
+            "all or any"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "49",
+          "page": 38,
+          "contains": [
+            "conflict with the conservation of biodiversity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cultivation",
+      "pattern": "\\b(cultivat(?:e|ion|ing)|crops?|agriculture|farming|pELIS|shamba|kilimo|kulima|mahindi)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Can I grow crops or obtain a forest cultivation plot?",
+        "sw": "Naweza kulima au kupata shamba msituni?"
+      },
+      "summary": {
+        "en": "Forest cultivation is not open land allocation. The participation rules describe non-resident cultivation through a written CFA agreement in designated industrial-plantation areas, with allocated plots and cultivation permits. Conditions include approved annual crops, protection of seedlings and no leasing or selling the plot. The scheme is not a transfer of land ownership; ask whether an authorized scheme is currently operating.",
+        "sw": "Kilimo msituni si ugawaji wa ardhi kwa kila mtu. Kanuni zinaeleza kilimo kisicho cha makazi kupitia makubaliano ya CFA katika maeneo yaliyotengwa ya mashamba ya miti, kwa mashamba yaliyogawiwa na vibali vya kilimo. Masharti yanajumuisha mazao ya mwaka yaliyoidhinishwa, ulinzi wa miche na kutokodisha au kuuza eneo. Mpango huo hauhamishi umiliki wa ardhi; uliza kama mpango ulioidhinishwa unaendelea sasa."
+      },
+      "evidence": [
+        {
+          "source_id": "participation-rules-2009",
+          "section": "50",
+          "page": 20,
+          "contains": [
+            "written agreement",
+            "industrial plantations"
+          ]
+        },
+        {
+          "source_id": "participation-rules-2009",
+          "section": "53",
+          "page": 20,
+          "contains": [
+            "cultivation-permit"
+          ]
+        },
+        {
+          "source_id": "participation-rules-2009",
+          "section": "54",
+          "page": 21,
+          "contains": [
+            "annual crops",
+            "not lease"
+          ]
+        },
+        {
+          "source_id": "participation-rules-2009",
+          "section": "68",
+          "page": 23,
+          "contains": [
+            "remain the property of the State"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "pattern": "\\b(enter|entry|access|visit(?:ing)?|walk(?:ing)?|hik(?:e|ing)|camp(?:ing)?|picnic|recreation|tourism|kuingia|kutembea|utalii)\\b",
+      "context_required": true,
+      "limited": false,
+      "title": {
+        "en": "Can I enter, visit or use a forest for recreation?",
+        "sw": "Naweza kuingia au kutembelea msitu?"
+      },
+      "summary": {
+        "en": "Access depends on the forest and the activity. Section 64 addresses closed areas and nighttime presence with stated exceptions; section 49 lists recreation among possible CFA agreement rights. Neither passage proves that a named forest, trail or campsite is open now. Confirm opening arrangements, designated routes and any permit or booking directly with its manager.",
+        "sw": "Kuingia kunategemea msitu na shughuli. Kifungu cha 64 kinahusu maeneo yaliyofungwa na uwepo wakati wa usiku, pamoja na tofauti zilizotajwa; kifungu cha 49 kinataja burudani miongoni mwa haki za makubaliano ya CFA. Hivi havithibitishi kwamba msitu, njia au eneo la kambi limefunguliwa sasa. Thibitisha utaratibu, njia na kibali au nafasi kwa msimamizi."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "64",
+          "page": 45,
+          "contains": [
+            "recognised road",
+            "closed"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "49",
+          "page": 37,
+          "contains": [
+            "ecotourism and recreational activities"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cfa",
+      "pattern": "\\b(cfa|community forest association|forest association|join|membership|uanachama|chama|kujiunga)\\b",
+      "context_required": true,
+      "limited": false,
+      "title": {
+        "en": "How can a community participate through a CFA?",
+        "sw": "Jamii inaweza kushiriki vipi kupitia CFA?"
+      },
+      "summary": {
+        "en": "Section 48 describes forming and registering a community forest association, then applying to participate in public-forest conservation and management. Application information includes membership, the association constitution, financial rules, the proposed forest area and conservation/use proposals. Registration is distinct from approval of a forest management agreement or any particular activity. Ask the local CFA and forest station about the current process.",
+        "sw": "Kifungu cha 48 kinaeleza kuunda na kusajili chama cha jamii cha msitu, kisha kuomba kushiriki katika uhifadhi na usimamizi wa msitu wa umma. Taarifa ni pamoja na wanachama, katiba, kanuni za fedha, eneo na mapendekezo ya uhifadhi na matumizi. Usajili ni tofauti na kuidhinishwa kwa makubaliano au shughuli fulani. Uliza CFA na kituo cha msitu kuhusu utaratibu wa sasa."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "48",
+          "page": 35,
+          "contains": [
+            "register a community forest association"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "48",
+          "page": 36,
+          "contains": [
+            "list of the members",
+            "Constitution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agreements",
+      "pattern": "\\b(management (?:agreement|plan)|user rights|benefit sharing|community rights|haki|mkataba|makubaliano|mpango wa usimamizi)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "What does a management agreement allow?",
+        "sw": "Makubaliano ya usimamizi yanaruhusu nini?"
+      },
+      "summary": {
+        "en": "A management agreement defines the rights and conditions actually granted. Section 49 lists possible CFA rights—not a guarantee that every agreement includes them—and requires consistency with biodiversity conservation. The participation rules describe preparing a community management plan and negotiating and signing the agreement. Read the applicable agreement rather than assuming all community activities are authorized.",
+        "sw": "Makubaliano ya usimamizi hufafanua haki na masharti yaliyotolewa. Kifungu cha 49 kinataja haki zinazowezekana za CFA—si hakikisho kwamba kila makubaliano yanazo zote—na kinahitaji ulinzi wa bayoanuai. Kanuni zinaeleza kuandaa mpango wa usimamizi na kujadiliana na kusaini makubaliano. Soma makubaliano husika badala ya kudhani shughuli zote za jamii zimeidhinishwa."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "49",
+          "page": 37,
+          "contains": [
+            "all or any"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "49",
+          "page": 38,
+          "contains": [
+            "conservation of biodiversity"
+          ]
+        },
+        {
+          "source_id": "participation-rules-2009",
+          "section": "45",
+          "page": 19,
+          "contains": [
+            "negotiate, draft and sign"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customary",
+      "pattern": "\\b(customary|traditional rights|desturi|kimila)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Do customary rights allow forest use?",
+        "sw": "Haki za kimila zinaruhusu matumizi ya msitu?"
+      },
+      "summary": {
+        "en": "Section 52 recognizes customary use by forest-community members for purposes other than sale, subject to conditions under the Act and other written law. This is not a universal exemption for visitors, commercial collection or any activity someone describes as traditional. Whether a particular customary right and restriction applies needs local and qualified confirmation.",
+        "sw": "Kifungu cha 52 kinatambua matumizi ya kimila ya wanajamii wa msitu yasiyo ya kuuza, kwa kuzingatia masharti ya Sheria na sheria nyingine. Huu si msamaha wa jumla kwa wageni, ukusanyaji wa biashara au kila shughuli inayoitwa ya jadi. Haki na vikwazo vinavyohusika vinahitaji uthibitisho wa eneo na wataalamu."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "52",
+          "page": 39,
+          "contains": [
+            "subject to such conditions",
+            "otherwise than for the purpose of sale"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "permits",
+      "pattern": "\\b(permits?|licen[cs]es?|authorization|authorisation|kibali|vibali|leseni|kuomba|maombi)\\b",
+      "context_required": true,
+      "limited": false,
+      "title": {
+        "en": "How do I apply for a forest permit or licence?",
+        "sw": "Ninaombaje kibali au leseni ya msitu?"
+      },
+      "summary": {
+        "en": "The application route depends on the activity. Participation rule 9 describes applying to the Service for forest goods/services use other than an exercise of a customary right; harvesting rules 21–22 describe forest-produce collection licences and conditions. An application is not approval. Tell the forest station the intended activity and ask for the current form, eligibility, decision process and applicable charges.",
+        "sw": "Njia ya kuomba inategemea shughuli. Kanuni ya 9 ya ushiriki inaeleza maombi kwa Huduma kwa matumizi ya mazao au huduma yasiyo utekelezaji wa haki ya kimila; kanuni za uvunaji 21–22 zinaeleza leseni na masharti ya ukusanyaji wa mazao. Kutuma ombi si kuidhinishwa. Eleza shughuli kwa kituo cha msitu na uombe fomu, vigezo, utaratibu wa uamuzi na ada za sasa."
+      },
+      "evidence": [
+        {
+          "source_id": "participation-rules-2009",
+          "section": "9",
+          "page": 8,
+          "contains": [
+            "prescribed form",
+            "customary right"
+          ]
+        },
+        {
+          "source_id": "harvesting-rules-2009",
+          "section": "21",
+          "page": 9,
+          "contains": [
+            "application for a licence"
+          ]
+        },
+        {
+          "source_id": "harvesting-rules-2009",
+          "section": "22",
+          "page": 9,
+          "contains": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fees",
+      "pattern": "\\b(fees?|charges?|costs?|prices?|shillings|ksh|payment|ada|gharama|bei|malipo)\\b",
+      "context_required": true,
+      "limited": false,
+      "title": {
+        "en": "What forest-use fees must I pay?",
+        "sw": "Nitalipa ada gani kwa matumizi ya msitu?"
+      },
+      "summary": {
+        "en": "I cannot quote a current price from these snapshots. Participation rule 62 provides for published fee schedules or formulas and revisions. Ask the forest station for the current official schedule for your activity and the authorized payment method; do not treat an old amount in a PDF as today's charge.",
+        "sw": "Siwezi kutoa bei ya sasa kutoka nyaraka hizi. Kanuni ya 62 ya ushiriki inaeleza ratiba au mfumo wa ada unaochapishwa na kurekebishwa. Omba ratiba rasmi ya sasa ya shughuli yako na njia iliyoidhinishwa ya malipo katika kituo cha msitu; usichukulie kiasi cha zamani kwenye PDF kuwa ada ya leo."
+      },
+      "evidence": [
+        {
+          "source_id": "participation-rules-2009",
+          "section": "62",
+          "page": 22,
+          "contains": [
+            "review and revise",
+            "schedule of the fees"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "pattern": "\\b(transport(?:ing)?|delivery note|proof of origin|carry(?:ing)?|move timber|kusafirisha|usafirishaji|mbao)\\b",
+      "context_required": true,
+      "limited": false,
+      "title": {
+        "en": "Can I transport forest products?",
+        "sw": "Naweza kusafirisha mazao ya msitu?"
+      },
+      "summary": {
+        "en": "Harvesting rules 11–14 describe transport documents according to the source of the produce, including delivery notes or proof of origin, and contain specified exceptions. A delivery note/proof of origin is described as valid for one trip. The exception details and current requirements must be checked for the actual load; buying produce does not by itself prove transport compliance.",
+        "sw": "Kanuni za uvunaji 11–14 zinaeleza nyaraka za usafirishaji kulingana na chanzo cha mazao, ikiwemo hati ya kusafirisha au uthibitisho wa asili, pamoja na tofauti maalumu. Hati inaelezwa kuwa halali kwa safari moja. Tofauti hizo na masharti ya sasa lazima yahakikiwe kwa mzigo husika; kununua mazao pekee si uthibitisho wa kufuata masharti ya usafirishaji."
+      },
+      "evidence": [
+        {
+          "source_id": "harvesting-rules-2009",
+          "section": "11",
+          "page": 7,
+          "contains": [
+            "proof of origin",
+            "shall not apply"
+          ]
+        },
+        {
+          "source_id": "harvesting-rules-2009",
+          "section": "12",
+          "page": 7,
+          "contains": [
+            "one trip"
+          ]
+        },
+        {
+          "source_id": "harvesting-rules-2009",
+          "section": "14",
+          "page": 7,
+          "contains": [
+            "carried in the vehicle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protected_trees",
+      "pattern": "\\b(protected (?:trees?|species)|sacred|endangered|rare species|miti iliyolindwa|spishi zilizolindwa|miti mitakatifu)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "What about protected trees and sacred sites?",
+        "sw": "Vipi kuhusu miti iliyolindwa na maeneo matakatifu?"
+      },
+      "summary": {
+        "en": "Section 40 describes protected-tree declarations and restrictions on cutting, damaging, removing or trading in protected species. Section 49 includes protecting sacred groves and protected trees among CFA duties. This collection does not establish the current protected-species list or the status of a particular tree. Obtain species identification and check current Gazette notices and site restrictions.",
+        "sw": "Kifungu cha 40 kinaeleza matangazo ya ulinzi wa miti na vikwazo vya kukata, kuharibu, kuondoa au kufanya biashara ya spishi zilizolindwa. Kifungu cha 49 kinajumuisha ulinzi wa maeneo matakatifu na miti iliyolindwa katika wajibu wa CFA. Mkusanyiko huu hauthibitishi orodha ya sasa au hali ya mti fulani. Thibitisha utambulisho wa spishi, matangazo ya Gazeti na vikwazo vya eneo."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "40",
+          "page": 29,
+          "contains": [
+            "protected",
+            "No person shall fell"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "49",
+          "page": 37,
+          "contains": [
+            "sacred groves and protected trees"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private_community",
+      "pattern": "\\b(private forests?|community forests?(?! association)|my (?:farm|land)|own (?:farm|land)|forest ownership|msitu binafsi|msitu wa jamii|shamba langu|ardhi yangu|umiliki)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Do public, community and private forests have the same rules?",
+        "sw": "Masharti ya msitu wa umma, msitu wa jamii na msitu binafsi ni sawa?"
+      },
+      "summary": {
+        "en": "No. Section 30 distinguishes public, community and private forests, while sections 32–33 address community and private management/registration. Public-forest restrictions should not be presented as the complete rules for every privately owned tree. Land status, protected species, harvesting and transport requirements need separate checking; the app cannot determine land title or ownership.",
+        "sw": "Hapana. Kifungu cha 30 kinatofautisha misitu ya umma, jamii na binafsi; vifungu vya 32–33 vinahusu usimamizi na usajili wa misitu ya jamii na binafsi. Masharti ya msitu wa umma si sheria zote za kila mti wa binafsi. Hali ya ardhi, spishi zilizolindwa, uvunaji na usafirishaji vinahitaji uhakiki tofauti; programu haiamui hati au umiliki wa ardhi."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "30",
+          "page": 22,
+          "contains": [
+            "public, community",
+            "private forests"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "32",
+          "page": 24,
+          "contains": [
+            "vested in the community"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "33",
+          "page": 24,
+          "contains": [
+            "registration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disputes",
+      "pattern": "\\b(disput(?:e|ed|es)|appeal|complain(?:t)?|refus(?:e|ed|al)|reject(?:ed|ion)?|revok(?:e|ed|ation)|cancel(?:led|lation)?|terminated|withdraw(?:n|al)?|mgogoro|migogoro|rufaa|malalamiko)\\b",
+      "context_required": true,
+      "limited": false,
+      "title": {
+        "en": "What if forest permission is refused, withdrawn or disputed?",
+        "sw": "Nifanye nini kibali cha msitu kikikataliwa au kukitokea mgogoro?"
+      },
+      "summary": {
+        "en": "The snapshots describe different routes for agreement withdrawal, authorization appeals and forestry disputes; they are not interchangeable. Section 51 includes notice/challenge provisions for CFA rights, and section 70 addresses dispute referral. Ask for the decision and reasons in writing and obtain qualified advice on the current forum and deadline. This app cannot decide your dispute or calculate an appeal deadline.",
+        "sw": "Nyaraka zinaeleza njia tofauti za kuondoa makubaliano, rufaa za idhini na migogoro ya misitu; si njia zinazofanana. Kifungu cha 51 kina masharti ya taarifa na kupinga uamuzi kuhusu haki za CFA; kifungu cha 70 kinahusu kuwasilisha migogoro. Omba uamuzi na sababu kwa maandishi na ushauri wenye sifa kuhusu chombo na muda wa sasa. Programu haiamui mgogoro wala tarehe ya mwisho ya rufaa."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "51",
+          "page": 39,
+          "contains": [
+            "opportunity to challenge"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "70",
+          "page": 50,
+          "contains": [
+            "National Environment Tribunal"
+          ]
+        },
+        {
+          "source_id": "participation-rules-2009",
+          "section": "69",
+          "page": 23,
+          "contains": [
+            "aggrieved",
+            "appeal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "pattern": "\\b(forest fire|wildfire|burn(?:ing)?|bonfire|campfire|smok(?:e|ing)|moto|kuchoma)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Can I light a fire, and what if I see a forest fire?",
+        "sw": "Naweza kuwasha moto, na nifanye nini nikiona moto msituni?"
+      },
+      "summary": {
+        "en": "Section 64 restricts fire-related activities in public or provisional forests and smoking where prohibited by notice. Do not treat a recreation visit or planting activity as permission to burn. If a fire is occurring, move away from danger and notify the forest manager or local emergency responders; this app is not an emergency reporting service and does not monitor reports.",
+        "sw": "Kifungu cha 64 kinaweka vikwazo kwa shughuli za moto katika misitu ya umma au ya muda na uvutaji sigara mahali palipokatazwa kwa taarifa. Kutembelea au kupanda miti si ruhusa ya kuchoma. Moto ukiwa unaendelea, ondoka hatarini na ujulishe msimamizi au wahudumu wa dharura wa eneo; programu si huduma ya kupokea au kufuatilia taarifa za dharura."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "64",
+          "page": 45,
+          "contains": [
+            "smoke",
+            "kindle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction",
+      "pattern": "\\b(build(?:ing)?|construct(?:ion)?|quarry(?:ing)?|mining|settle(?:ment)?|house|fence|livestock enclosure|machimbo|kujenga|nyumba)\\b",
+      "context_required": true,
+      "limited": false,
+      "title": {
+        "en": "Can I build, settle or quarry in a forest?",
+        "sw": "Naweza kujenga, kuishi au kuchimba msituni?"
+      },
+      "summary": {
+        "en": "A management agreement does not transfer public-forest ownership or convert the forest into a settlement. Section 64 addresses buildings and land clearance; quarrying has a separate consent/licensing framework with environmental conditions in section 46. Do not assume a grazing, planting or collection authorization allows construction, mining or residence. These sources cannot approve a proposed development.",
+        "sw": "Makubaliano ya usimamizi hayahamishi umiliki wa msitu wa umma wala kuugeuza kuwa makazi. Kifungu cha 64 kinahusu majengo na uondoaji wa uoto; uchimbaji una utaratibu tofauti wa ridhaa na leseni wenye masharti ya mazingira katika kifungu cha 46. Usidhani idhini ya malisho, upandaji au ukusanyaji inaruhusu ujenzi, uchimbaji au makazi. Vyanzo hivi haviidhinishi mradi uliopendekezwa."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "45",
+          "page": 34,
+          "contains": [
+            "No management agreement shall convert",
+            "ownership"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "46",
+          "page": 34,
+          "contains": [
+            "Environmental Impact Assessment",
+            "licence"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "64",
+          "page": 45,
+          "contains": [
+            "building",
+            "clear, cultivate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "pattern": "\\b(export(?:ing)?|import(?:ing)?|re-export|sell(?:ing)?|trade|commercial|business|kuuza|biashara|kuagiza)\\b",
+      "context_required": true,
+      "limited": false,
+      "title": {
+        "en": "Can I sell, import or export forest products?",
+        "sw": "Naweza kuuza, kuagiza au kusafirisha mazao ya msitu nje ya nchi?"
+      },
+      "summary": {
+        "en": "Commercial use, domestic transport and cross-border trade are different questions. Sections 60–61 of the 2016 snapshot describe import/export permits and restrictions; section 52's customary-use provision is for purposes other than sale. This collection does not verify current bans, the current issuing authority or a commercial authorization for your product. Ask the responsible authority before trading or shipping.",
+        "sw": "Matumizi ya biashara, usafirishaji wa ndani na biashara ya mipakani ni maswali tofauti. Vifungu vya 60–61 vya toleo la 2016 vinaeleza vibali na vikwazo vya kuagiza au kuuza nje; kifungu cha 52 cha haki za kimila ni kwa matumizi yasiyo ya kuuza. Mkusanyiko huu hauthibitishi marufuku, mamlaka ya sasa au idhini ya bidhaa yako. Uliza mamlaka husika kabla ya biashara au usafirishaji."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "60",
+          "page": 42,
+          "contains": [
+            "without a permit"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "61",
+          "page": 42,
+          "contains": [
+            "may not be exported or imported"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "52",
+          "page": 39,
+          "contains": [
+            "otherwise than for the purpose of sale"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forest_produce",
+      "pattern": "\\b(bamboo|seeds?|resin|gums?|bark|flowers?|fruits?|mushrooms?|grass|reeds?|soil|mbegu|mianzi|uyoga|matunda|maua|nyasi|udongo)\\b",
+      "context_required": false,
+      "limited": false,
+      "title": {
+        "en": "Can I collect grass, seeds or other forest products?",
+        "sw": "Naweza kukusanya nyasi, mbegu au mazao mengine ya msitu?"
+      },
+      "summary": {
+        "en": "Forest produce is broader than timber: the snapshot definition includes items such as grass, seeds, bark, fruits, gum and soil. Section 64 restricts taking or removing forest produce in public or provisional forests without the applicable authorization. The definition alone does not authorize collection or establish the rules for every product. Ask about the specific product, quantity and area, including conservation restrictions.",
+        "sw": "Mazao ya msitu si mbao pekee: ufafanuzi wa toleo hili unajumuisha nyasi, mbegu, magome, matunda, gundi na udongo. Kifungu cha 64 kinaweka masharti kwa kuchukua au kuondoa mazao katika misitu ya umma au ya muda bila idhini husika. Ufafanuzi pekee si ruhusa wala masharti yote ya kila zao. Uliza kuhusu zao, kiasi na eneo maalumu, pamoja na vikwazo vya uhifadhi."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "2",
+          "page": 7,
+          "contains": [
+            "forest produce",
+            "bark",
+            "seeds"
+          ]
+        },
+        {
+          "source_id": "forest-act-2016",
+          "section": "64",
+          "page": 45,
+          "contains": [
+            "Except under a licence",
+            "remove any forest produce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "charcoal",
+      "pattern": "\\b(charcoal|mkaa)\\b",
+      "context_required": false,
+      "limited": true,
+      "title": {
+        "en": "Can I make, sell or transport charcoal?",
+        "sw": "Naweza kutengeneza, kuuza au kusafirisha mkaa?"
+      },
+      "summary": {
+        "en": "This collection does not include the charcoal-specific rules, so I cannot reliably determine the permissions or exemptions for making, selling or transporting charcoal. The Act snapshot includes charcoal within forest produce, but that is not a complete charcoal licensing framework. Ask the responsible forest authority for the current charcoal rules; do not infer a domestic-use or commercial exemption from this answer.",
+        "sw": "Mkusanyiko huu hauna kanuni maalumu za mkaa, hivyo siwezi kuthibitisha vibali au misamaha ya kutengeneza, kuuza au kusafirisha mkaa. Toleo la Sheria linajumuisha mkaa katika mazao ya msitu, lakini huo si mfumo kamili wa leseni za mkaa. Omba kanuni za sasa kwa mamlaka husika; usihitimishe kuwa matumizi ya nyumbani au biashara yamesamehewa kutokana na jibu hili."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "2",
+          "page": 7,
+          "contains": [
+            "forest produce",
+            "charcoal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "pattern": "\\b(report(?:ing)?|illegal|theft|stolen|poach(?:ing)?|uhalifu|wizi|haramu|kuripoti|taarifa)\\b",
+      "context_required": true,
+      "limited": false,
+      "title": {
+        "en": "How do I report suspected illegal forest activity?",
+        "sw": "Ninawezaje kuripoti shughuli haramu msituni?"
+      },
+      "summary": {
+        "en": "Section 49 includes assisting lawful enforcement and informing the Service about relevant forest developments among CFA responsibilities. For suspected illegal forest activity, contact the responsible forest station or appropriate local authority; avoid confronting people or putting yourself at risk. This app does not submit or monitor a report. Do not post names, accusations or precise locations here.",
+        "sw": "Kifungu cha 49 kinajumuisha kusaidia utekelezaji halali wa sheria na kuijulisha Huduma kuhusu matukio muhimu katika wajibu wa CFA. Kwa shughuli zinazoshukiwa kuwa haramu, wasiliana na kituo cha msitu au mamlaka ya eneo; usikabiliane na watu wala kujiweka hatarini. Programu haitumi wala kufuatilia taarifa. Usiweke majina, tuhuma au maeneo sahihi hapa."
+      },
+      "evidence": [
+        {
+          "source_id": "forest-act-2016",
+          "section": "49",
+          "page": 37,
+          "contains": [
+            "illegal harvesting",
+            "inform the Service"
+          ]
+        }
+      ]
+    }
+  ]
+}

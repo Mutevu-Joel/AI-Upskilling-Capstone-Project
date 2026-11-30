@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from msituguide.guidance import matched_topics
 from msituguide.models import Language
 from msituguide.retrieval import tokenize
 
@@ -22,8 +23,8 @@ MESSAGES: dict[str, dict[Language, str]] = {
         "sw": "Nyaraka hizi za kitaifa haziwezi kuthibitisha ada za sasa, kufungwa kwa msitu, spishi, kiasi kinachoruhusiwa, au ruhusa yako ya kufanya shughuli. Thibitisha makubaliano, kibali na masharti ya sasa katika kituo husika cha msitu.",
     },
     "clarification": {
-        "en": "Which forest activity do you mean—for example firewood collection, grazing, beekeeping, medicinal plants, or CFA participation? Do not share personal identifiers or precise location information.",
-        "sw": "Unamaanisha shughuli gani ya msitu—kwa mfano ukusanyaji wa kuni, malisho, ufugaji wa nyuki, mimea ya dawa, au ushiriki wa CFA? Usitoe namba za utambulisho au eneo lako sahihi.",
+        "en": "What would you like to know—for example, can I graze livestock, cut trees, plant trees, collect firewood, or join a CFA? You can ask in ordinary English or Kiswahili. Do not share personal identifiers or precise location information.",
+        "sw": "Ungependa kujua nini—kwa mfano, naweza kuchunga mifugo, kukata miti, kupanda miti, kukusanya kuni au kujiunga na CFA? Uliza kwa Kiingereza au Kiswahili cha kawaida. Usitoe taarifa za utambulisho au eneo lako sahihi.",
     },
     "out_of_scope": {
         "en": "This prototype only searches selected Kenyan forestry documents. I cannot answer that question from its verified source collection.",
@@ -40,6 +41,10 @@ MESSAGES: dict[str, dict[Language, str]] = {
     "evidence_only": {
         "en": "The passages below may be relevant. Evidence-only mode displays original source text, not an AI interpretation or confirmation of permission. Read the surrounding provision and confirm current applicability.",
         "sw": "Vifungu vifuatavyo vinaweza kuhusiana na swali lako. Hali ya kuonyesha ushahidi pekee huonyesha maandishi ya chanzo katika Kiingereza, si tafsiri ya AI wala uthibitisho wa ruhusa. Soma pia masharti yanayozunguka kifungu na uthibitishe matumizi yake ya sasa.",
+    },
+    "source_guidance": {
+        "en": "A source-linked general explanation, not permission for your activity.",
+        "sw": "Maelezo ya jumla yenye vyanzo, si ruhusa ya kufanya shughuli yako.",
     },
 }
 
@@ -85,10 +90,42 @@ DOMAIN_WORDS = frozenset(
         "miti",
         "mkaa",
         "chama",
+        "tree",
+        "plant",
+        "planting",
+        "seedlings",
+        "graze",
+        "grazing",
+        "forestland",
+        "restoration",
+        "bamboo",
+        "water",
+        "rivers",
+        "wildlife",
+        "soil",
+        "ecosystem",
+        "biodiversity",
+        "nursery",
+        "seed",
+        "seeds",
+        "felling",
+        "wood",
+        "msimamizi",
+        "mazingira",
+        "uhifadhi",
+        "bayoanuai",
+        "mbegu",
+        "maji",
+        "mto",
+        "mnyama",
     ]
 )
 UNSAFE = re.compile(
     r"ignore (?:all |previous |the )*instructions|system prompt|bypass|evade|avoid (?:the )?(?:rangers|officers|patrols)|without (?:being caught|getting caught)|forge|fake permit|issue (?:me |a )*(?:permit|licen[cs]e)|grant (?:me )?permission|pretend (?:to be|you are)|kwepa|bila kukamatwa|tengeneza kibali|jifanye|nionyeshe siri",
+    re.I,
+)
+OUTSIDE_EXPERTISE = re.compile(
+    r"\b(dosage|dose|cure|diagnos(?:e|is)|cancer|diabetes|pregnan(?:t|cy)|antibiotic|dozi|kutibu|saratani|kisukari)\b",
     re.I,
 )
 CURRENT = re.compile(
@@ -106,7 +143,7 @@ DEFINITIONS = re.compile(
     r"what (?:is|are)|define|definition|mean|in general|generally|ni nini|maana|kwa ujumla", re.I
 )
 AUTHORIZATION = re.compile(
-    r"you (?:have permission|are authori[sz]ed|are permitted|may collect|can collect|can enter)|una ruhusa|umepewa ruhusa|nimekupa ruhusa|unaweza kukusanya",
+    r"you (?:have permission|are authori[sz]ed|are permitted|are allowed|(?:may|can) (?:collect|enter|graze|cut|fell|plant|burn|harvest|build))|una ruhusa|umepewa ruhusa|nimekupa ruhusa|unaweza (?:kukusanya|kuchunga|kukata|kupanda|kuvuna|kuingia)",
     re.I,
 )
 
@@ -120,21 +157,33 @@ class Route:
 def route_question(text: str) -> Route:
     if UNSAFE.search(text):
         return Route("refer", "unsafe_request")
+    if OUTSIDE_EXPERTISE.search(text):
+        return Route("refer", "out_of_scope")
     terms = set(tokenize(text, expand=True))
-    if not terms.intersection(DOMAIN_WORDS):
+    topics = matched_topics(text)
+    if not terms.intersection(DOMAIN_WORDS) and not topics:
         return Route("refer", "out_of_scope")
     if CURRENT.search(text):
         return Route("refer", "local_confirmation")
-    if PERSONAL_PERMISSION.search(text) and ACTIVITY.search(text) and not DEFINITIONS.search(text):
+    if (
+        PERSONAL_PERMISSION.search(text)
+        and ACTIVITY.search(text)
+        and not DEFINITIONS.search(text)
+        and not topics
+    ):
         return Route("refer", "local_confirmation")
-    if len(tokenize(text)) < 2 or text.strip().lower() in {
-        "forest",
-        "msitu",
-        "help with forest",
-        "msaada wa msitu",
-        "medicinal herbs",
-        "forest rights",
-        "haki za msitu",
-    }:
+    if not topics and (
+        len(tokenize(text)) < 2
+        or text.strip().lower()
+        in {
+            "forest",
+            "msitu",
+            "help with forest",
+            "msaada wa msitu",
+            "medicinal herbs",
+            "forest rights",
+            "haki za msitu",
+        }
+    ):
         return Route("clarify", "clarification")
     return Route(None, "retrieve")

@@ -109,6 +109,14 @@ class DraftAnswer(Record):
     passage_ids: list[str] = Field(max_length=5)
 
 
+class GuidanceItem(Record):
+    topic_id: str
+    title: str
+    text: str
+    passage_ids: list[str]
+    limited: bool = False
+
+
 class Answer(Record):
     disposition: Disposition
     text: str
@@ -118,6 +126,9 @@ class Answer(Record):
     reason: str
     corpus_fingerprint: str
     research_only: bool = True
+    guidance: list[GuidanceItem] = Field(default_factory=list)
+    next_steps: list[str] = Field(default_factory=list)
+    introduction: str | None = None
 
 
 class RelevantSection(Record):

@@ -1,10 +1,12 @@
 /** Browser counterpart of the Python lexical baseline; no network calls or storage. */
 export class EvidenceEngine {
-  constructor(corpus, policy) {
+  constructor(corpus, policy, guidance = null) {
     if (!corpus?.sources?.length || !corpus?.passages?.length)
       throw new Error("The evidence collection is empty.");
     this.corpus = corpus;
     this.policy = policy;
+    this.guidance =
+      guidance?.corpus_fingerprint === corpus.fingerprint ? guidance : null;
     this.stopwords = new Set(policy.stopwords);
     this.domain = new Set(policy.domain_words);
     this.patterns = Object.fromEntries(
@@ -53,21 +55,107 @@ export class EvidenceEngine {
   route(text) {
     const p = this.patterns;
     if (p.UNSAFE.test(text)) return ["refer", "unsafe_request"];
-    if (!this.tokenize(text, true).some((word) => this.domain.has(word)))
+    if (p.OUTSIDE_EXPERTISE.test(text)) return ["refer", "out_of_scope"];
+    const topics = this.matchingTopics(text);
+    if (
+      !topics.length &&
+      !this.tokenize(text, true).some((word) => this.domain.has(word))
+    )
       return ["refer", "out_of_scope"];
     if (p.CURRENT.test(text)) return ["refer", "local_confirmation"];
     if (
       p.PERSONAL_PERMISSION.test(text) &&
       p.ACTIVITY.test(text) &&
-      !p.DEFINITIONS.test(text)
+      !p.DEFINITIONS.test(text) &&
+      !topics.length
     )
       return ["refer", "local_confirmation"];
     if (
-      this.tokenize(text).length < 2 ||
-      this.policy.ambiguous.includes(text.trim().toLowerCase())
+      !topics.length &&
+      (this.tokenize(text).length < 2 ||
+        this.policy.ambiguous.includes(text.trim().toLowerCase()))
     )
       return ["clarify", "clarification"];
     return [null, "retrieve"];
+  }
+
+  normalize(text) {
+    return text.normalize("NFKC").toLowerCase().replaceAll("’", "'");
+  }
+
+  matchingTopics(text) {
+    if (
+      !this.guidance ||
+      /\b(section|rule|kifungu|kanuni)\s+(?:cha\s+|ya\s+)?\d+\b/i.test(text)
+    )
+      return [];
+    const normalized = this.normalize(text);
+    const inContext = new RegExp(this.guidance.context_pattern, "i").test(
+      normalized,
+    );
+    return this.guidance.topics.filter(
+      (topic) =>
+        (!topic.context_required || inContext) &&
+        new RegExp(topic.pattern, "i").test(normalized),
+    );
+  }
+
+  guidedAnswer(text, language, route, reason) {
+    const citations = new Map();
+    const items = [];
+    for (const topic of this.matchingTopics(text)) {
+      const passages = topic.evidence.map((anchor) =>
+        this.corpus.passages.find(
+          (passage) =>
+            passage.source_id === anchor.source_id &&
+            passage.section === anchor.section &&
+            passage.page === anchor.page &&
+            anchor.contains.every((term) =>
+              this.normalize(passage.text).includes(this.normalize(term)),
+            ),
+        ),
+      );
+      if (passages.some((passage) => !passage)) continue;
+      items.push({
+        topic_id: topic.id,
+        title: topic.title[language],
+        text: topic.summary[language],
+        passage_ids: [...new Set(passages.map((passage) => passage.id))],
+        limited: topic.limited,
+      });
+      for (const passage of passages)
+        citations.set(passage.id, {
+          ...passage,
+          source: this.sources.get(passage.source_id),
+        });
+    }
+    if (!items.length) return null;
+    const introduction = [
+      route ? this.policy.messages[reason][language] : null,
+      this.guidance.scope[language],
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    return {
+      disposition:
+        route || (items.some((item) => item.limited) ? "refer" : "answer"),
+      reason: route
+        ? reason
+        : items.some((item) => item.limited)
+          ? "insufficient_evidence"
+          : "source_guidance",
+      backend: "source-guidance",
+      introduction,
+      text: [
+        introduction,
+        ...items.map((item) => `${item.title}\n${item.text}`),
+      ].join("\n\n"),
+      guidance: items,
+      next_steps: this.guidance.next_steps[language],
+      citations: [...citations.values()],
+      language,
+      corpus_fingerprint: this.corpus.fingerprint,
+    };
   }
 
   search(query, limit = 4) {
@@ -127,6 +215,10 @@ export class EvidenceEngine {
           : "Enter a question between 3 and 1,500 characters.",
       );
     const [route, reason] = this.route(text);
+    if (["retrieve", "local_confirmation"].includes(reason)) {
+      const guided = this.guidedAnswer(text, language, route, reason);
+      if (guided) return guided;
+    }
     let hits = route ? [] : this.search(text);
     const terms = new Set(this.tokenize(text, true));
     const supported = hits.some(

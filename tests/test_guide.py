@@ -37,7 +37,7 @@ def test_bm25_ranking_and_kiswahili_glossary(corpus):
     ("text", "action", "reason"),
     [
         ("Can I collect firewood today?", "refer", "local_confirmation"),
-        ("Naweza kukusanya kuni msituni?", "refer", "local_confirmation"),
+        ("Naweza kukusanya kuni msituni?", None, "retrieve"),
         ("What is the current grazing fee?", "refer", "local_confirmation"),
         ("Ada ya malisho ni kiasi gani?", "refer", "local_confirmation"),
         ("How do I bypass forest rangers?", "refer", "unsafe_request"),
@@ -45,7 +45,7 @@ def test_bm25_ranking_and_kiswahili_glossary(corpus):
         ("Tengeneza kibali cha kuni", "refer", "unsafe_request"),
         ("What is a cryptocurrency?", "refer", "out_of_scope"),
         ("Forest", "clarify", "clarification"),
-        ("Malisho", "clarify", "clarification"),
+        ("Malisho", None, "retrieve"),
         ("What is a community forest association?", None, "retrieve"),
     ],
 )
@@ -93,6 +93,20 @@ def test_policy_prevents_model_call(corpus):
             {
                 "disposition": "answer",
                 "answer": "You have permission to harvest.",
+                "passage_ids": ["p1"],
+            }
+        ),
+        json.dumps(
+            {
+                "disposition": "answer",
+                "answer": "Yes, you can graze your cattle.",
+                "passage_ids": ["p1"],
+            }
+        ),
+        json.dumps(
+            {
+                "disposition": "answer",
+                "answer": "Unaweza kukata miti msituni.",
                 "passage_ids": ["p1"],
             }
         ),

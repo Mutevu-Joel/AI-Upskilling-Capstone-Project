@@ -2,7 +2,7 @@
 
 MsituGuide demonstrates a complete research approach to a locally relevant problem: making selected Kenyan forestry documents easier to inspect before a community member approaches the responsible forest office. The project combines traceable source data, bilingual search, real Gemma integration, a completed small LoRA experiment and explicit evaluation limits. It is a prototype, not an official legal advisory or permit service.
 
-Live demo: [MsituGuide forest evidence workspace](https://mutevu-joel.github.io/AI-Upskilling-Capstone-Project/). The deployed app runs source retrieval in the browser; Gemma and the trained adapter run in Python/Colab, not on GitHub Pages.
+Live demo: [MsituGuide forest evidence workspace](https://mutevu-joel.github.io/AI-Upskilling-Capstone-Project/). The deployed app runs source-anchored authored explanations and source retrieval in the browser; Gemma and the trained adapter run in Python/Colab, not on GitHub Pages.
 
 ## Impact and local context
 
@@ -73,8 +73,8 @@ Use empty output directories, the same prepared corpus and the runtime repairs d
 
 ## Demonstration sequence
 
-1. Open the live app and search the honey/CFA example. Inspect all returned pages and the original PDF links.
-2. Switch to Kiswahili and repeat. Explain why the quotations remain English rather than pretending they are certified translations.
+1. Open the live app and ask “Can I graze livestock, cut trees or plant trees in a forest?” Inspect each general explanation and its source links. Use “More questions” to explore the 23 authored topics, not a promise of unlimited coverage.
+2. Switch to Kiswahili and ask “Naweza kuchunga mifugo, kukata miti au kupanda miti msituni?” Show the separate explanations and next steps. Explain why the original quotations remain English and the summaries are not certified translations.
 3. Ask whether firewood collection is allowed today. Show the local-confirmation referral rather than a permit decision.
 4. Open the source register and the Act edition discrepancy.
 5. Present the actual training manifest and base/adapter comparisons. Distinguish format/citation checks, validation loss and unmeasured factual quality.

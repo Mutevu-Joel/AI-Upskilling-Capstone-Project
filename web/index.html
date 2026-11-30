@@ -56,9 +56,9 @@
               <p class="eyebrow">KNOW THE SOURCE. KNOW THE LIMITS.</p>
               <h1>Forest questions.<br /><em>Evidence you can inspect.</em></h1>
               <p class="lead">
-                Find relevant passages on forest activities, community
-                associations and user rights. Every result links back to its
-                source.
+                Ask everyday questions about grazing, cutting trees, planting,
+                firewood, permits and community rights—in English or Kiswahili.
+                Get a plain-language explanation with the source passages.
               </p>
             </div>
             <div class="collection-card">
@@ -101,7 +101,7 @@
                 maxlength="1500"
                 rows="3"
                 required
-                placeholder="For example, what does the 2016 forest Act say about community forest associations?"
+                placeholder="For example: Can I graze livestock, cut trees or plant trees in a forest?"
               ></textarea>
               <div class="form-bottom">
                 <span id="privacy-hint"
@@ -114,11 +114,18 @@
             </form>
             <div class="suggestions">
               <span>Try a topic</span
+              ><button data-example="grazing">Can I graze?</button
+              ><button data-example="cutting">Can I cut trees?</button
+              ><button data-example="planting">Can I plant trees?</button
               ><button data-example="honey">Honey &amp; beekeeping</button
               ><button data-example="cfa">CFA participation</button
               ><button data-example="medicinal">Medicinal plants</button
               ><button data-example="local">Local permission</button>
             </div>
+            <details class="topic-picker">
+              <summary>More questions / Maswali zaidi</summary>
+              <div id="topic-browser"></div>
+            </details>
           </section>
           <p id="error" class="error" role="alert" hidden></p>
           <section
@@ -131,11 +138,15 @@
             <div class="results-heading">
               <div>
                 <p class="eyebrow">EVIDENCE WORKSPACE</p>
-                <h2 id="result-title"></h2>
+                <h2 id="result-title" tabindex="-1"></h2>
               </div>
               <button id="clear-results" class="quiet">Clear results</button>
             </div>
+            <p id="asked-question"></p>
             <p id="answer-text"></p>
+            <div id="guidance"></div>
+            <aside id="next-steps" aria-label="Practical next steps"></aside>
+            <h3 id="evidence-heading">Source passages / Vifungu vya chanzo</h3>
             <div id="citations"></div>
             <p id="result-meta" class="muted"></p>
           </section>
@@ -144,16 +155,16 @@
               <b>01</b>
               <h3>Ask in your language</h3>
               <p>
-                Search in English or Kiswahili with a transparent bilingual
-                glossary.
+                Ask ordinary English or Kiswahili questions, including more than
+                one forest activity in a question.
               </p>
             </div>
             <div>
               <b>02</b>
               <h3>Read the evidence</h3>
               <p>
-                Inspect original wording, PDF pages, source versions and review
-                status.
+                Read a source-linked summary where available, then inspect the
+                original English wording and dated source version.
               </p>
             </div>
             <div>
@@ -188,10 +199,12 @@
             <article>
               <h2>What runs here</h2>
               <p>
-                This deployed app searches the actual source passages using BM25
-                and an explicit English–Kiswahili glossary. Questions stay in
-                your browser. It does not call a GPU model or pretend to
-                generate answers.
+                This deployed app combines source-anchored, developer-authored
+                bilingual explanations with BM25 search and an explicit
+                glossary. Other questions fall back to original source passages
+                or a clear limitation. Questions stay in your browser. The
+                summaries are not Gemma-generated or expert-approved, and
+                coverage is not unlimited.
               </p>
             </article>
             <article>

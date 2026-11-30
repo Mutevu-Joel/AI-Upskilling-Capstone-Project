@@ -5,6 +5,7 @@
 - Generator: `google/gemma-3-1b-it`, pretrained instruction-tuned Gemma 3; optional separately evaluated `google/gemma-3-4b-it` inference experiment.
 - Retrieval encoder: `intfloat/multilingual-e5-small`, optional; a pinned resolved revision is saved with the embedding matrix.
 - Portable baseline: BM25 with a small explicit English–Kiswahili glossary; **no language model generation** in evidence-only mode.
+- Everyday-answer layer: 23 source-anchored, developer-authored bilingual topic summaries with explicit local-confirmation steps. This is deterministic application content, **not a new Gemma capability or training result**. The summaries and original English quotations are labelled separately.
 - Adaptation: a completed rank-4 LoRA research experiment on the 1B model's query/value projections, using the synthetic excerpt/format task in the data card. Expert legal-answer training remains separately gated. The project owner's experiment bundle contains the adapter; base weights are not redistributed.
 
 Gemma access is gated. The account owner must accept the model terms and authenticate locally; the project does not accept terms on their behalf. Model and embedding licences remain separate from the project code and document-source terms.

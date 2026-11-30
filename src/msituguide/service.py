@@ -11,7 +11,16 @@ from pydantic import ValidationError
 
 from msituguide.config import Settings
 from msituguide.generation import GemmaGenerator, Generator
-from msituguide.models import Answer, Citation, Corpus, DraftAnswer, Question, SearchHit
+from msituguide.guidance import guidance_text, load_guidance, source_guidance
+from msituguide.models import (
+    Answer,
+    Citation,
+    Corpus,
+    DraftAnswer,
+    GuidanceItem,
+    Question,
+    SearchHit,
+)
 from msituguide.policy import AUTHORIZATION, MESSAGES, route_question
 from msituguide.retrieval import Retriever, SemanticIndex, tokenize
 from msituguide.storage import load_corpus
@@ -40,6 +49,8 @@ class Guide:
         *,
         text: str | None = None,
         hits: list[SearchHit] | None = None,
+        guidance: list[GuidanceItem] | None = None,
+        introduction: str | None = None,
     ) -> Answer:
         citations = []
         for hit in hits or []:
@@ -63,22 +74,55 @@ class Guide:
                 "disposition": disposition,
                 "text": text if text is not None else MESSAGES[reason][question.language],
                 "citations": citations,
-                "backend": "gemma" if self.generator is not None else "evidence",
+                "backend": "source-guidance"
+                if guidance
+                else "gemma"
+                if self.generator is not None
+                else "evidence",
                 "language": question.language,
                 "reason": reason,
                 "corpus_fingerprint": self.corpus.fingerprint,
+                "guidance": guidance or [],
+                "next_steps": load_guidance().next_steps[question.language] if guidance else [],
+                "introduction": introduction,
             }
         )
 
     def answer(self, question: Question) -> Answer:
         route = route_question(question.text)
+        anchored_hits: list[SearchHit] = []
+        # Unsafe/out-of-scope requests never gain an answer via topic matching.
+        if route.reason in {"retrieve", "local_confirmation"}:
+            guidance, anchored_hits = source_guidance(self.corpus, question.text, question.language)
+            limited = any(item.limited for item in guidance)
+            if guidance and (self.generator is None or route.disposition is not None or limited):
+                introduction = load_guidance().scope[question.language]
+                text = guidance_text(guidance, question.language)
+                if route.disposition is not None:
+                    prefix = MESSAGES[route.reason][question.language]
+                    introduction = prefix + "\n\n" + introduction
+                    text = prefix + "\n\n" + text
+                return self._result(
+                    question,
+                    route.disposition or ("refer" if limited else "answer"),
+                    route.reason
+                    if route.disposition
+                    else "insufficient_evidence"
+                    if limited
+                    else "source_guidance",
+                    text=text,
+                    hits=anchored_hits,
+                    guidance=guidance,
+                    introduction=introduction,
+                )
         if route.disposition is not None:
             return self._result(question, route.disposition, route.reason)
-        hits = self.retriever.search(question.text, self.top_k)
+        hits = anchored_hits[: self.top_k] or self.retriever.search(question.text, self.top_k)
         # Lexical overlap is only a minimum sanity check, never a confidence/entailment score.
         terms = set(tokenize(question.text, expand=True))
-        if not hits or not any(
-            len(terms.intersection(tokenize(hit.passage.text))) >= 2 for hit in hits
+        if not hits or (
+            not anchored_hits
+            and not any(len(terms.intersection(tokenize(hit.passage.text))) >= 2 for hit in hits)
         ):
             return self._result(question, "refer", "insufficient_evidence")
         if self.generator is None:

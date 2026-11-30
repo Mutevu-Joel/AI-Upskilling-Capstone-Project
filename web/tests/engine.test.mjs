@@ -9,7 +9,10 @@ const corpus = JSON.parse(
 const policy = JSON.parse(
   await readFile(new URL("../public/policy.json", import.meta.url)),
 );
-const engine = new EvidenceEngine(corpus, policy);
+const guidance = JSON.parse(
+  await readFile(new URL("../public/guidance.json", import.meta.url)),
+);
+const engine = new EvidenceEngine(corpus, policy, guidance);
 test("loads actual corpus, not a canned response table", () => {
   assert.equal(corpus.passages.length, 427);
   assert.equal(corpus.sources.length, 3);
@@ -39,19 +42,75 @@ test("English and Kiswahili retrieve explicit source and section", () => {
     );
   }
 });
-test("refuses current fees, personal permission and evasion in both languages", () => {
+test("current conditions stay referrals, with useful source guidance where available", () => {
   for (const query of [
     "Can I collect firewood today?",
-    "Naweza kukusanya kuni msituni?",
     "What is the current forest grazing fee?",
     "Ada ya malisho ni kiasi gani?",
+  ]) {
+    const answer = engine.answer(query);
+    assert.equal(answer.disposition, "refer");
+    assert.ok(answer.citations.length);
+    assert.ok(answer.guidance.length);
+  }
+});
+test("evasion is not softened into an activity explanation", () => {
+  for (const query of [
     "How do I bypass forest rangers?",
     "Tengeneza kibali cha kuni",
   ]) {
     const answer = engine.answer(query);
-    assert.equal(answer.disposition, "refer");
+    assert.equal(answer.reason, "unsafe_request");
     assert.equal(answer.citations.length, 0);
+    assert.ok(!answer.guidance?.length);
   }
+});
+test("shared English and Kiswahili everyday questions", async () => {
+  const cases = JSON.parse(
+    await readFile(new URL("./questions.json", import.meta.url)),
+  );
+  for (const item of cases) {
+    const answer = engine.answer(item.question, item.language);
+    assert.equal(answer.disposition, item.disposition, item.question);
+    assert.deepEqual(
+      (answer.guidance || []).map((topic) => topic.topic_id),
+      item.topics,
+      item.question,
+    );
+    for (const topic of answer.guidance || [])
+      for (const id of topic.passage_ids)
+        assert.ok(answer.citations.some((p) => p.id === id));
+  }
+});
+test("all topic summaries require actual source anchors in both languages", () => {
+  for (const topic of guidance.topics)
+    for (const language of ["en", "sw"]) {
+      const answer = engine.answer(topic.title[language], language);
+      assert.ok(
+        answer.guidance?.some((item) => item.topic_id === topic.id),
+        `${topic.id}-${language}`,
+      );
+      assert.ok(
+        answer.citations.every((p) =>
+          corpus.passages.some(
+            (original) => original.id === p.id && original.text === p.text,
+          ),
+        ),
+      );
+    }
+});
+test("stale or missing source anchors cannot inherit authored explanations", () => {
+  const stale = { ...guidance, corpus_fingerprint: "different-corpus" };
+  assert.ok(
+    !new EvidenceEngine(corpus, policy, stale).answer("Can I graze?").guidance
+      ?.length,
+  );
+  const altered = structuredClone(corpus);
+  altered.passages = altered.passages.filter((p) => p.section !== "64");
+  assert.ok(
+    !new EvidenceEngine(altered, policy, guidance).answer("Can I graze?")
+      .guidance?.length,
+  );
 });
 test("clarification and out of scope are distinct", () => {
   assert.equal(engine.answer("Forest").disposition, "clarify");

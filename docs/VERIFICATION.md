@@ -6,7 +6,7 @@ This record distinguishes executed checks from implemented but unexecuted experi
 
 - Python 3.12.14, macOS x86_64; no CUDA GPU used.
 - `ruff check .`, `ruff format --check .`, and strict `mypy src/msituguide`: passed.
-- `PYTHONPATH=src pytest --cov=msituguide --cov-report=term-missing`: **94 tests passed**, **85% statement coverage**. The suite also covers the actual character-level output-schema parser, notebook source, research-data isolation, adapter integrity, comparison diagnostics, public-bundle integrity and hardware precision selection. Fixtures/fakes test unavailable ML interfaces; coverage is not evidence that real Gemma generation/training ran. See the separately executed inference checks below.
+- `PYTHONPATH=src pytest --cov=msituguide --cov-report=term-missing`: **171 tests passed**, **86% statement coverage**. The suite covers anchored everyday explanations, shared bilingual question fixtures, the output-schema parser, notebook source, research-data isolation, adapter integrity, comparison diagnostics, public-bundle integrity and hardware precision selection. Fixtures/fakes test unavailable ML interfaces; coverage is not evidence that real Gemma generation/training ran. See the separately executed inference checks below.
 - Wheel and source distribution built with `python -m build`; the wheel installed and the CLI ran. `pip check` found no broken requirements.
 - All three actual official-hosted PDFs downloaded and SHA-256 checked; the corpus contains **427 passages**. Corpus fingerprint: `1b81f970dcb9f2e003dc6e4aa15409253b20169ac7b86e7b465f638887246d34`.
 - Actual English and Kiswahili retrieval returned source passages. An explicit Act-section request returned section 49 across PDF pages 36–38, rather than unrelated rules with the same number. Current personal-permission requests were referred, including in Kiswahili.
@@ -113,6 +113,16 @@ The original [training manifest](experiments/research-contract-v1/training.json)
 Source data and policy files are checksummed at build/load time. The standalone JavaScript test suite exercises real-corpus retrieval, bilingual queries, local-condition/evasion referrals, clarification, invalid input and source-URL validation. A locked Prettier dependency and deployment checks keep browser source readable and reproducible.
 
 The subsequent formatting-only deployment uploaded successfully but initially saw zero artifacts in the deployment metadata query. Re-running that same job created duplicate artifact names and was also rejected. The workflow now separates build and deployment, uses the current Pages upload action, and passes a run/attempt-specific artifact name between jobs. It does not delete artifacts or bypass the deployment checks. The original live site remained available throughout.
+
+## Everyday English and Kiswahili explanations
+
+The browser and Python evidence mode now provide 23 developer-authored topic summaries, with source anchors, practical confirmation steps and original quotations. Ordinary “Can I graze/cut trees/plant trees?” questions and their Kiswahili equivalents no longer stop at a blanket personal-permission referral. Current-local questions remain referrals but include general source guidance where available. Missing charcoal rules and current charges are explicitly identified rather than invented.
+
+Executed regression checks include 26 question fixtures shared between Python and JavaScript, all 23 topic titles in both languages, compound questions, stale/missing source anchors, unrelated uses of ambiguous words, evasion and medical-dose requests. The full local suite passed 171 Python tests and nine JavaScript tests. Browser interaction confirmed the compound Kiswahili question returned three distinct explanations, real source links and Kiswahili next steps. These are implementation/provenance checks, not independent legal or translation-quality ratings.
+
+The catalogue, policy and corpus are checksummed together for the browser build. A catalogue corpus mismatch disables its explanations; every claim block also requires all declared source/page/provision/text anchors. The UI labels these as authored summaries, not Gemma generation. Later source amendments are not consolidated, and universal question coverage is not claimed.
+
+The general-question routing, glossary, evidence selection and generation instructions changed after the recorded GPU experiments. Those historical adapter and comparison metrics belong to their stated code revisions; the new summaries have not been fine-tuned into Gemma, and no new GPU-quality improvement is asserted.
 
 ## Still required for authoritative community use
 

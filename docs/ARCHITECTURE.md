@@ -21,12 +21,13 @@ Question → conservative policy → BM25 (+ optional E5/FAISS) → evidence
 - `ingest.py`: loss-minimising text cleanup, exclusion of known front matter, section-aware page chunks with overlap, stable passage IDs. Continued sections retain their label across pages. PDF page numbers are distinct from printed legal page numbers.
 - `storage.py`: atomic replacements and corpus fingerprint validation. Corpus JSON and `allow_pickle=False` embedding arrays avoid arbitrary pickle deserialization. Local writable files are trusted research assets, not signed or tamper-proof records.
 - `retrieval.py`: deterministic BM25 baseline with explicit glossary; optional pinned multilingual E5 embeddings and exact FAISS search, fused by reciprocal rank. Embedding manifests prevent reuse with a different corpus/model.
-- `policy.py`: no model needed to refer obvious current-local, personal-permission, evasion or out-of-scope questions. Ambiguous activity-only prompts invite clarification. These rules are heuristics, not complete intent detection or legal reasoning.
+- `policy.py`: separates unsafe/out-of-scope questions, current-local confirmation and general explanations. Familiar “Can I” activity questions no longer stop at a generic referral; current-local questions can include general rules while remaining referrals. These rules are heuristics, not complete intent detection or legal reasoning.
+- `guidance.py` / `resources/guidance.json`: 23 developer-authored bilingual topic summaries, separate from model generation and training targets. Topic patterns support ordinary and compound phrasing; ambiguous keywords require forestry context. Every summary requires its pinned corpus and all source/page/provision/text anchors. Missing anchors suppress that summary. No expert approval is implied.
 - `generation.py`: lazy model loading, pinned resolved revision, no remote model code, actual Gemma chat template, deterministic decoding and explicit token limits. A failure never becomes a pretend Gemma response.
 - `service.py`: never trusts a model-created URL, page number or quotation. Citations are looked up by returned passage IDs in the retrieved set. Invalid JSON, unknown/duplicate IDs, missing answer support, explicit permission grants or injected links are rejected.
 - `evaluation.py` / `training.py`: mechanical checks separated from human judgement; reviewed legal-answer export and a reproducible adapter recipe. `research.py` provides a separately labelled, opt-in synthetic excerpt/format experiment without altering approval statuses.
 - `ui.py` / `cli.py`: local interfaces over the same service. The UI uses plain text for model outputs and source text, not unsafe HTML. It caches the model/index, not questions.
-- `web_export.py` / `web/`: the deployed browser-only evidence app. Source passages and shared policy are exported with checksums; JavaScript implements the lexical baseline. Questions are not transmitted to a model/backend, persisted or interpolated into HTML. GitHub Pages serves only the declared static output, not the repository or local model/credential cache.
+- `web_export.py` / `web/`: the deployed browser-only app. Source passages, shared policy and the guidance catalogue are exported with checksums; JavaScript applies the same anchored-summary checks and lexical fallback. Twenty-six shared English/Kiswahili question fixtures exercise both implementations. Questions are not transmitted to a model/backend, persisted or interpolated into HTML. GitHub Pages serves only the declared static output, not the repository or local model/credential cache.
 
 ## Important limits
 
@@ -36,7 +37,7 @@ ID validity is **not** citation entailment. A model can cite a real passage whil
 
 Prompt injection defence combines explicit data boundaries, no model tools, strict response schema, independently constructed citations, policy routing and a limited output filter. It is not a proof against adversarial instructions. No financial transactions, permit issuance, filesystem actions, external messaging or web browsing are available to the model.
 
-Evidence mode is distinct from the proposed bilingual generated assistant. Its quotations remain in the original English. Gemma explanations and Kiswahili translation quality are unverified until evaluated with actual weights and reviewers. The supplied legal snapshots have unresolved currency/applicability questions, including an Act revision-label mismatch.
+Evidence mode now includes authored summaries but remains distinct from the bilingual generated assistant. Its quotations remain in the original English. The summaries, Gemma explanations and Kiswahili meaning require independent review. Topic/provision matching does not prove the interpretation is legally complete. The supplied legal snapshots have unresolved currency/applicability questions, including an Act revision-label mismatch and later reported amendments.
 
 ## Privacy and deployment
 

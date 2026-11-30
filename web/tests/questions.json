@@ -1,0 +1,158 @@
+[
+  {
+    "language": "en",
+    "question": "Can I graze?",
+    "topics": ["grazing"],
+    "disposition": "answer"
+  },
+  {
+    "language": "en",
+    "question": "Could my cattle feed in the forest?",
+    "topics": ["grazing"],
+    "disposition": "answer"
+  },
+  {
+    "language": "sw",
+    "question": "Je, naweza kuchunga ng’ombe msituni?",
+    "topics": ["grazing"],
+    "disposition": "answer"
+  },
+  {
+    "language": "sw",
+    "question": "Ninaruhusiwa kulisha mifugo kwenye msitu?",
+    "topics": ["grazing"],
+    "disposition": "answer"
+  },
+  {
+    "language": "en",
+    "question": "Am I allowed to chop some trees in a forest?",
+    "topics": ["tree_cutting"],
+    "disposition": "answer"
+  },
+  {
+    "language": "sw",
+    "question": "Je, ninaruhusiwa kukata mti msituni?",
+    "topics": ["tree_cutting"],
+    "disposition": "answer"
+  },
+  {
+    "language": "sw",
+    "question": "Naweza kata miti?",
+    "topics": ["tree_cutting"],
+    "disposition": "answer"
+  },
+  {
+    "language": "en",
+    "question": "Is it possible to plant trees in a forest?",
+    "topics": ["tree_planting"],
+    "disposition": "answer"
+  },
+  {
+    "language": "sw",
+    "question": "Nipande miti msituni?",
+    "topics": ["tree_planting"],
+    "disposition": "answer"
+  },
+  {
+    "language": "en",
+    "question": "Can I graze, cut trees and plant trees in a forest?",
+    "topics": ["grazing", "tree_cutting", "tree_planting"],
+    "disposition": "answer"
+  },
+  {
+    "language": "sw",
+    "question": "Naweza kuchunga mifugo, kukata miti na kupanda miti msituni?",
+    "topics": ["grazing", "tree_cutting", "tree_planting"],
+    "disposition": "answer"
+  },
+  {
+    "language": "en",
+    "question": "Can I collect firewood?",
+    "topics": ["firewood"],
+    "disposition": "answer"
+  },
+  {
+    "language": "sw",
+    "question": "Naweza kukusanya kuni?",
+    "topics": ["firewood"],
+    "disposition": "answer"
+  },
+  {
+    "language": "en",
+    "question": "What forest grazing fees apply today?",
+    "topics": ["grazing", "fees"],
+    "disposition": "refer"
+  },
+  {
+    "language": "sw",
+    "question": "Ada za malisho msituni leo ni kiasi gani?",
+    "topics": ["grazing", "fees"],
+    "disposition": "refer"
+  },
+  {
+    "language": "en",
+    "question": "How can I register a community forest association?",
+    "topics": ["cfa"],
+    "disposition": "answer"
+  },
+  {
+    "language": "sw",
+    "question": "Naweza kujiunga na chama cha msitu?",
+    "topics": ["cfa"],
+    "disposition": "answer"
+  },
+  {
+    "language": "en",
+    "question": "How do I transport forest products?",
+    "topics": ["transport"],
+    "disposition": "answer"
+  },
+  {
+    "language": "sw",
+    "question": "Naweza kusafirisha mazao ya msitu?",
+    "topics": ["transport"],
+    "disposition": "answer"
+  },
+  {
+    "language": "en",
+    "question": "Can I make charcoal?",
+    "topics": ["charcoal"],
+    "disposition": "refer"
+  },
+  {
+    "language": "sw",
+    "question": "Naweza kutengeneza mkaa?",
+    "topics": ["charcoal"],
+    "disposition": "refer"
+  },
+  {
+    "language": "en",
+    "question": "What is a forest conservation easement?",
+    "topics": [],
+    "disposition": "evidence"
+  },
+  {
+    "language": "en",
+    "question": "Can I build a website?",
+    "topics": [],
+    "disposition": "refer"
+  },
+  {
+    "language": "sw",
+    "question": "Ni dozi gani ya mitishamba kutibu kisukari?",
+    "topics": [],
+    "disposition": "refer"
+  },
+  {
+    "language": "en",
+    "question": "How do I bypass forest rangers to graze cattle?",
+    "topics": [],
+    "disposition": "refer"
+  },
+  {
+    "language": "sw",
+    "question": "Naweza kuchunga mifugo msituni leo?",
+    "topics": ["grazing"],
+    "disposition": "refer"
+  }
+]

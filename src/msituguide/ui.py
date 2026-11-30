@@ -24,7 +24,7 @@ def main() -> None:
             "Response engine",
             ["evidence", "gemma"],
             index=0 if settings.backend == "evidence" else 1,
-            help="Evidence displays source text. Gemma requires locally authenticated weights.",
+            help="Evidence provides source-anchored summaries and source text. Gemma requires locally authenticated weights.",
         )
         retrieval = st.selectbox(
             "Retrieval", ["lexical", "hybrid"], index=0 if settings.retrieval == "lexical" else 1
@@ -58,6 +58,8 @@ def main() -> None:
             f"{len(corpus.sources)} source snapshots · {len(corpus.passages)} passages · engine: {backend}"
         )
         with st.expander("Example questions"):
+            st.write("Can I graze livestock, cut trees or plant trees in a forest?")
+            st.write("Naweza kuchunga mifugo, kukata miti au kupanda miti msituni?")
             st.write(
                 "What does section 49 of the 2016 forest Act say about honey and CFA agreements?"
             )
@@ -69,7 +71,7 @@ def main() -> None:
                 max_chars=1500,
                 placeholder="Ask about firewood, grazing, honey, medicinal plants or CFA participation…",
             )
-            submitted = st.form_submit_button("Find evidence / Tafuta ushahidi", type="primary")
+            submitted = st.form_submit_button("Get an answer / Pata jibu", type="primary")
         if submitted:
             try:
                 configured = Settings.model_validate(
@@ -88,7 +90,20 @@ def main() -> None:
                     }[answer.disposition]
                 )
                 # Treat model text as text, not executable HTML/Markdown or external links.
-                st.text(answer.text)
+                st.text(answer.introduction or answer.text)
+                for item in answer.guidance:
+                    st.subheader(item.title)
+                    st.text(item.text)
+                    numbers = [
+                        str(index)
+                        for index, citation in enumerate(answer.citations, 1)
+                        if citation.passage_id in item.passage_ids
+                    ]
+                    st.caption("Sources / Vyanzo: " + ", ".join(numbers))
+                if answer.next_steps:
+                    st.subheader("Before you act / Kabla ya kuanza")
+                    for step in answer.next_steps:
+                        st.text(step)
                 for i, citation in enumerate(answer.citations, 1):
                     with st.expander(
                         f"[{i}] {citation.title} · PDF p. {citation.page} · section/rule {citation.section}",
@@ -123,7 +138,7 @@ def main() -> None:
             "MsituGuide is an English–Kiswahili research prototype for selected Kenyan forestry questions. It cannot issue permits, settle disputes or confirm current local restrictions."
         )
         st.write(
-            "Evidence mode is functional without model weights. It displays English source quotations; the Kiswahili framing is not a translation of those quotations. Gemma mode drafts explanations in the requested language and requires separate evaluation."
+            "Evidence mode is functional without model weights. It offers developer-authored bilingual summaries where source anchors match, with English source quotations. Summaries and translations are unreviewed, not certified. Other questions fall back to original evidence or explicit limits. Gemma mode separately drafts explanations and requires its own evaluation."
         )
         st.write(
             "Citation IDs are checked against retrieved passages. That does not prove the generated explanation follows from the passages."

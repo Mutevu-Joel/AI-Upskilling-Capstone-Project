@@ -14,6 +14,16 @@ The [State Department for Forestry publication page](https://forestry.go.ke/acts
 
 Every source is `published_reference` but **review_status=pending**. Published is not equivalent to current or approved. Draft 2025 regulations on the portal are intentionally excluded. Local forest management agreements, station notices, permit conditions, current fee schedules and closures are absent. Missing information must not be inferred from a national provision.
 
+The Department also publishes an [announcement concerning later amendments](https://forestry.go.ke/he-president-william-s-ruto-phd-cgh-assents-forest-conservation-and-management-amendment-act-2025). That announcement is not a consolidated Act and has not been substituted for the pinned legislative text. The application explicitly qualifies answers as explanations of dated snapshots, not a statement of current law.
+
+## Authored everyday explanations
+
+`resources/guidance.json` contains 23 developer-authored English/Kiswahili topic summaries and practical confirmation questions. These are **not model outputs, expert-reviewed interpretations or new training gold data**. They distinguish public/provisional-forest restrictions from community/private forest questions, and provide explicit limits for fees, local permission and the missing charcoal-specific rules.
+
+Each summary specifies the exact source ID, PDF page, section and required text fragments for all supporting anchors. The catalogue is pinned to the existing corpus fingerprint. Missing or changed evidence prevents that summary from being displayed. Page checks are important because forms and schedules can repeat numbered clauses. The original passages and conditions remain available beside each explanation.
+
+Twenty-six English/Kiswahili paraphrase, compound-question and safety cases in `web/tests/questions.json` are shared by Python and browser tests. They are developer-visible regression fixtures, not independent factual or translation evaluation. All 23 topic titles are also tested in both languages. Passing these checks verifies matching, provenance and cross-implementation behaviour—not legal accuracy, exhaustive coverage or Kiswahili quality.
+
 ### Acquisition, processing and change control
 
 `msituguide prepare` verifies the pinned bytes before extraction. The raw PDFs remain local. Covers, copyright notices and contents pages are excluded using reviewed front-matter offsets, not by deleting words from legal provisions. Unicode and negation are retained; whitespace is normalised. Chunks are bounded and overlapped within a PDF page/section, with continued section labels carried to the next page. The corpus manifest includes full source metadata and a fingerprint.
@@ -56,5 +66,7 @@ Reproducibility identifiers for the executed export:
 - Train JSONL SHA-256: `6a810d4c66c0cda9e98013e869f99ca9da0ef7619a41306a60484146d4cfe090`.
 - Validation JSONL SHA-256: `a6b1196a88eb764fb38c77be240c6da8a20e0cdbb5b622f327581f11736898d5`.
 - The manifest records `human_approved=false`, no reviewers, pending source reviews, target provenance and excluded test scenario IDs. Hash checks and scenario-isolation checks run before training. Ordinary reviewed export still rejects these data; training requires an explicit `--research` flag.
+
+These hashes describe the recorded training-code revision, not every later export. Everyday-question routing, glossary and generation instructions were subsequently changed; a fresh export must receive its own manifest and hashes. Historical adapter/comparison records have not been rewritten to imply those newer behaviours were trained or GPU-tested.
 
 No student, course-submission or community-user data was used. Original questions, source text, machine targets and model outputs have distinct provenance; none is presented as an expert endorsement.
