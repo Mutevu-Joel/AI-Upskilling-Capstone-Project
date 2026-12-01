@@ -23,6 +23,8 @@ English sources are searchable through English and Kiswahili prompts. Original w
 
 The appropriate next step after the hackathon is a small, consent-based stakeholder pilot with qualified forestry/legal and language review, not unmonitored authoritative deployment.
 
+The [module 8 responsible innovation review](MODULE_8_REVIEW.md) develops the fictional community scenario, stakeholder analysis, governance brief and environmental justice plan. It keeps future participation and review separate from completed work.
+
 ## Dataset
 
 Three checksum-pinned official-hosted document snapshots yield 427 page/section-aware passages. The original 100 authored prompts contain 50 paired scenarios. Scenario-grouped 60/20/20 splits precede training. A separate deterministic synthetic exporter creates verbatim incomplete excerpts and application-policy templates without inventing legal reference answers or falsely assigning reviewers.

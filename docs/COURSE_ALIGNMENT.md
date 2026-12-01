@@ -28,3 +28,7 @@ The course demonstrates training with Keras. This project uses Hugging Face Tran
 RAG is the first experiment. A real free-T4 LoRA experiment now uses a clearly labelled synthetic excerpt/format task, preserving scenario splits and recording data/model/code hashes, losses and hardware. This fits the hackathon's prototype scope without silently treating synthetic questions or targets as expert annotations. Legal-interpretation training remains gated on actual review. The course's example hyperparameters do not substitute for project-specific evaluation.
 
 Course material retains its original attribution and licences (see its repository). This project does not redistribute course notebooks or represent Google as the author of this implementation.
+
+## Module 8 responsible innovation review
+
+The [module 8 review](MODULE_8_REVIEW.md) applies the conversational pathway to the finished prototype. It includes a fictional community scenario, stakeholder power and engagement, a governance brief, a sustainability plan, and release gates for expert and community review. It distinguishes completed technical work from proposed consultation and personal learning reflections.
